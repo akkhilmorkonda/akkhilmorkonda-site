@@ -280,32 +280,36 @@ projects:
     page:
       title: Non-pulsatile BP Monitor
       crumb: Non-pulsatile BP Monitor
-      description: "Non-pulsatile BP Monitor, Georgia Tech BME senior design sponsored by Emory Hospital: an at-home automated blood pressure cuff for advanced heart failure and LVAD patients that fuses PPG, IMU and pressure sensing. Clinical study in progress."
+      description: "MAPQuest, Georgia Tech BME senior design with Emory: the first automated at-home blood pressure device that doesn't rely on a pulse, for advanced heart failure and LVAD patients. Within 5 mmHg of a traditional cuff in verification; clinical study in progress."
       headline: Non-pulsatile BP Monitor
-      roleLine: BME senior design, Georgia Tech, sponsored by Emory Hospital
-      lead: An at-home automated blood pressure cuff that doesn't rely on a pulse.
+      roleLine: MAPQuest, BME senior design, Georgia Tech, with Emory University
+      lead: The first automated at-home blood pressure device that doesn't rely on a pulse.
       showcase: true
       core:
         - key: bp
           title: Non-pulsatile BP Monitor
-          summary: At-home automated blood pressure cuff for advanced heart failure and LVAD patients.
-          what: The first at-home automated blood pressure cuff that doesn't rely on a pulse, built for advanced heart failure and LVAD patients.
-          why: Continuous-flow LVADs flatten the pulse that standard automated cuffs rely on, so these patients often cannot get a blood pressure reading at home.
+          summary: The first automated at-home blood pressure device that doesn't rely on a pulse.
+          what: MAPQuest, the first automated at-home blood pressure device that doesn't rely on a pulse, for advanced heart failure and LVAD patients.
+          why: About 15,700 people live with an LVAD and 150,000 with advanced heart failure and an inconsistent pulse. Clinicians manage them by mean arterial pressure, where too low brings dizziness and long-term mortality risk and too high a 2.3-fold rise in stroke risk. Every at-home cuff relies on a pulse, so these patients only get a reading when it is too late.
           how:
-            - Fused PPG, IMU and pressure sensing to estimate blood pressure without a pulse
-            - Took the design to a final prototype as a BME senior design team, sponsored by Emory Hospital
-            - Tested it on the bench, on healthy volunteers and on a simulated LVAD
-          stack: [PPG, IMU, Pressure sensing, Sensor fusion]
+            - Feedback-controlled occlusion cuff that inflates past occlusion, then deflates under closed-loop control
+            - Proximal and distal sensor bands on a custom PCB. PPG photodiodes read red and infrared tissue reflectance, and a 6-axis IMU flags motion and pulsatility
+            - A weighted heuristic machine learning model fuses PPG, IMU and cuff pressure into mean arterial pressure, using the IMU to reject motion artifacts
+            - Wireless and rechargeable, with a modular inflation system and dual-band elastic electronics
+            - Shaped by 35 interviews with physicians, patients, clinicians, VAD engineers and industry experts
+          stack: [PPG, 6-axis IMU, Pressure sensing, Sensor fusion, Machine learning, Closed-loop control, Custom PCB]
           results:
-            - Final prototype built
-            - Bench, healthy-volunteer and simulated-LVAD testing complete
-            - Clinical study on LVAD patients in progress at Emory Hospital under IRB
+            - Within 5 mmHg of a traditional cuff in verification testing, for pulsatile and simulated non-pulsatile signals
+            - Bench, healthy-volunteer and simulated-LVAD testing complete on the final prototype
+            - IRB-approved clinical study in progress at the Emory VAD Clinic
+            - Provisional patent filed with the USPTO
     facts:
       - Sponsored by Emory Hospital (confirmed Sept 25, 2026). No logo on the card (Akkhil removed it); Emory is in the hero logo strip.
       - "BME senior design team. Approach: multimodal sensor fusion of PPG, IMU and pressure. Status (Dec 10, 2026): final prototype; bench, healthy-volunteer and simulated-LVAD testing finished; now testing on LVAD patients in clinic at Emory under IRB."
+      - "From the MAPQuest poster (Akkhil, Dec 10, 2026): team Akkhil Morkonda, Hannah Laing, Samuel Henshaw, Sharayu Senthilkumar, Elise Park; sponsors and advisors Dr. Elsa Hebbo, Dr. Matthew Brown; clinical collaborator Ritika Pandey; Georgia Tech and Emory University. Verification within 5 mmHg of a traditional cuff (non-pulsatile group simulated by smoothing raw data). 35 interviews: 9 physicians, 9 patients, 10 clinicians, 5 VAD engineers, 2 industry experts. Provisional patent filed with USPTO; FDA Class II 510(k) planned; market TAM $303M, SAM $153M, average sale price $1,000. Stats: 1 in 4 develop heart failure; 150,000 with advanced heart failure and inconsistent pulse; 15,700 with an LVAD; healthy MAP 70 to 90 mmHg; hypertension 2.3-fold stroke risk, stroke causes 24% of deaths in LVAD patients."
+      - "Page figures are crops of the poster (hardware, verification plots); the reading interactive replays the poster's pressure and blood volume trace, digitized. The patient testimonial is shown without the patient's name."
     open:
-      - Akkhil's role on the team, team size, start date. Any results to share publicly (accuracy vs reference)?
-      - Photos, CAD or data plots for the page (it has no figure yet).
+      - Akkhil's own role on the team, and the start date.
 
   - name: MediScan
     slug: mediscan

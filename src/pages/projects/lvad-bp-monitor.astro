@@ -4,10 +4,67 @@ import ShowcaseProject from '../../components/ShowcaseProject.astro';
 import { entry, core } from '../../data/site.js';
 import '../../styles/case.css';
 const e = entry('projects', 'lvad-bp-monitor');
+const interviews = [[9, 'Physicians'], [9, 'Patients'], [10, 'Clinicians'], [5, 'VAD engineers'], [2, 'Industry experts']];
+const market = [
+  ['Patent', 'Provisional patent filed with the USPTO.'],
+  ['Regulatory', 'FDA Class II, 510(k) pathway.'],
+  ['Distribution', 'Partnerships with LVAD manufacturers and care centers, at an average sale price of $1,000.'],
+  ['Market', '$303M total addressable, $153M serviceable.'],
+];
 ---
 <Base title={e.page.title} crumb={e.page.crumb} section="Projects" description={e.page.description}>
 <div class="wrap"><a class="back" href="/#projects">Back to all projects</a></div>
 
-<ShowcaseProject c={core(e, 'bp')} role={e.page.roleLine} />
+<ShowcaseProject c={core(e, 'bp')} role={e.page.roleLine}>
+  <div slot="demo" class="wrap demo" id="mapq">
+    <div class="viewer mq-v">
+      <div class="mq-c"><canvas id="mqC" role="img" aria-label="One MAPQuest reading: cuff pressure rises past occlusion to about 150 mmHg, then deflates while distal blood volume drops and returns; mean arterial pressure is read where flow returns, at about 51 seconds and 100 mmHg"></canvas></div>
+      <div class="ctl">
+        <canvas id="mqA" class="mq-a" role="img" aria-label="Artery under the cuff: the cuff bladder swells with pressure and the vessel opens as blood flow returns"></canvas>
+        <dl class="mq-out"><div><dt>Phase</dt><dd id="mqPh">Blood flows freely</dd></div><div><dt>Time</dt><dd id="mqTv">0.0 s</dd></div><div><dt>Cuff pressure</dt><dd id="mqP">0 mmHg</dd></div><div><dt>Blood volume</dt><dd id="mqV">75 µm</dd></div></dl>
+        <div><label for="mqT">Scrub the reading</label><input type="range" id="mqT" min="0" max="1000" value="0" /></div>
+        <button class="btn2" id="mqPlay" type="button">Pause</button>
+        <div class="verdict wait" id="mqVd" role="status" aria-live="polite"><b>Measuring</b></div>
+      </div>
+    </div>
+    <p class="note">One reading at 8x speed, redrawn from the team's poster trace.</p>
+  </div>
+</ShowcaseProject>
+
+<div class="wrap">
+<section class="xtra" id="hardware">
+  <h2>The hardware</h2>
+  <p class="xtra-lead">An occlusion cuff between two sensor bands. Each band carries the custom PCB: PPG photodiodes for red and infrared reflectance and a 6-axis IMU for motion and pulsatility.</p>
+  <figure class="mq-fig"><a href="/images/mapquest-hardware.webp" target="_blank" rel="noopener"><img src="/images/mapquest-hardware.webp" alt="Illustration of the MAPQuest cuff: feedback-controlled occlusion cuff, proximal and distal sensor bands, inflation bulb, and the custom PCB with PPG and a 6-axis IMU" width="1355" height="755" loading="lazy" /></a><figcaption>From the team's poster</figcaption></figure>
+</section>
+
+<section class="xtra" id="verification">
+  <h2>Verification testing</h2>
+  <p class="xtra-lead">Mean arterial pressure from MAPQuest against a traditional cuff. Readings stayed within 5 mmHg whether or not the signal had a pulse.</p>
+  <div class="gal mq-plots">
+    <figure><a href="/images/mapquest-verify-pulsatile.webp" target="_blank" rel="noopener"><img src="/images/mapquest-verify-pulsatile.webp" alt="Scatter plot of MAPQuest MAP against traditional cuff MAP for the pulsatile group, all points within the plus or minus 5 mmHg band" width="590" height="485" loading="lazy" /></a><figcaption>Pulsatile group</figcaption></figure>
+    <figure><a href="/images/mapquest-verify-nonpulsatile.webp" target="_blank" rel="noopener"><img src="/images/mapquest-verify-nonpulsatile.webp" alt="Scatter plot of MAPQuest MAP against traditional cuff MAP for the non-pulsatile group, all points within the plus or minus 5 mmHg band" width="590" height="484" loading="lazy" /></a><figcaption>Non-pulsatile group, simulated by smoothing the raw data for initial verification</figcaption></figure>
+  </div>
+</section>
+
+<section class="xtra" id="users">
+  <h2>Who we built it with</h2>
+  <p class="xtra-lead">35 interviews shaped the design.</p>
+  <ul class="mq-int">{interviews.map(([n, w]) => <li><b>{n}</b><span>{w}</span></li>)}</ul>
+  <div class="mq-q">
+    <blockquote><p>"At-home MAP is vital to guide therapy and avoid complications. There is no patient that wouldn't be prescribed this product."</p><cite>Dr. Nilay Sutaria, Emory</cite></blockquote>
+    <blockquote><p>"100% this would be something I would own."</p><cite>LVAD patient</cite></blockquote>
+  </div>
+</section>
+
+<section class="xtra" id="market">
+  <h2>Path to market</h2>
+  <div class="xrows">
+    {market.map(([k, v]) => <div class="xrow"><h3>{k}</h3><div><p>{v}</p></div></div>)}
+  </div>
+  <p class="mq-team">Team: Akkhil Morkonda, Hannah Laing, Samuel Henshaw, Sharayu Senthilkumar, Elise Park. Sponsors and advisors: Dr. Elsa Hebbo, Dr. Matthew Brown. Clinical collaborator: Ritika Pandey.</p>
+</section>
+</div>
 
 </Base>
+<script>import '../../scripts/mapquest-trace.js';</script>

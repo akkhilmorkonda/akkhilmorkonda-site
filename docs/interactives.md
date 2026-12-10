@@ -151,3 +151,14 @@ Akkhil asked how to make the DUT (`makePod()` in `whoop-common.js`) look realist
 - Upgrade three.js 0.149 to current (about 0.186): OutputPass with Neutral/AgX tone mapping, N8AO ambient occlusion, anisotropic milled aluminium, `scene.environmentIntensity`. Needs visual retuning of every 3D scene (hex colours darken, light units change).
 - Move MediScan to `mkStudio()`; compress its GLBs with gltfpack meshopt (Vercel does not gzip .glb).
 - Real CAD for the prosthetic arm and robot.
+
+## Non-pulsatile BP Monitor (`/projects/lvad-bp-monitor`, MAPQuest; built from the team's poster, Dec 10, 2026)
+- **Reading replay** (`mapquest-trace.js`): cuff pressure and distal blood volume over one 82 s reading.
+  - **Data:** digitized from the poster's "What does the data look like?" chart by colour against its axis ticks, sampled every 0.3 s, with two dropouts filled from neighbours.
+  - **Phases** (from the poster's annotations): flows freely 0 to 10 s, inflating 10 to 16 s, occlusion 16 to 44 s, deflating as flow returns 44 to 62 s, flows freely after that.
+  - **Reading:** MAP is marked at 51.2 s (99 mmHg), where the poster puts its star.
+  - **Controls:** plays at 8x speed, with a scrubber and a play button. Readouts show phase, time, cuff pressure and blood volume.
+  - **Artery sketch:** a small canvas whose cuff bladders swell with pressure and whose vessel opens with blood volume.
+  - Dev hook: `__mq.at(seconds)`.
+- **Figures:** crops of the poster at 300 dpi: `mapquest-hardware.webp` and the two verification plots, on light tiles. The non-pulsatile group was simulated by smoothing raw data, which the caption says.
+- **Interviews and quotes:** the interview counts and two quotes come from the poster. The patient quote is shown without the patient's name.
