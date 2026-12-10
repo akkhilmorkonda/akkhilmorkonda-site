@@ -380,6 +380,16 @@ projects:
       - Name stays "Insole" (Akkhil's call) though the final form is a sensor sock. Prototype nicknames from the report are not used on the site.
     sources: [Resume (Sept 2026), "DHF Final Design Report (Gait Keepers), from Akkhil (Oct 9, 2026)"]
 
+  - name: Non-invasive BP monitor for LVAD patients
+    status: live   # moved from Coming soon to Things I've built (Akkhil, Dec 10, 2026)
+    tag: Sponsored by Emory Hospital, in progress
+    text: Continuous-flow heart pumps flatten the pulse, so standard cuffs often cannot get a reading.
+    facts:
+      - Sponsored by Emory Hospital (confirmed Sept 25, 2026). No logo on the card (Akkhil removed it); Emory is in the hero logo strip.
+      - Title names the system being built; text gives the why. They must not repeat each other. The why is general clinical background, not a project claim.
+    open:
+      - Lab or team, role, approach.
+
   - name: Smart Respirator
     status: hidden   # off the homepage for now (Akkhil, Oct 9, 2026); page and data kept
     tag: Aug 2024 to Jan 2025
@@ -434,7 +444,7 @@ projects:
       - Did it get built at HackMIT? Demo link, repo, prizes?
 
   - name: FIXT
-    status: in-progress
+    status: hidden   # Coming soon section removed (Akkhil, Dec 10, 2026); kept for later
     tag: Startup, co-founder
     text: Agents that understand hardware well enough to run, monitor and control the test line end to end.
     link: https://usefixt.ai
@@ -443,16 +453,6 @@ projects:
       - "Possible case study later: an agent reading a failing test log, proposing a fix, re-running on the fixture."
     open:
       - Co-founder named or not? Demo video, screenshots, early users or pilots to mention?
-
-  - name: Non-invasive BP monitor for LVAD patients
-    status: in-progress
-    tag: Sponsored by Emory Hospital
-    text: Continuous-flow heart pumps flatten the pulse, so standard cuffs often cannot get a reading.
-    facts:
-      - Sponsored by Emory Hospital (confirmed Sept 25, 2026). No logo on the card (Akkhil removed it); Emory is in the hero logo strip.
-      - Title names the system being built; text gives the why. They must not repeat each other. The why is general clinical background, not a project claim.
-    open:
-      - Lab or team, role, approach.
 
 # ============================================================================
 #  RESEARCH
