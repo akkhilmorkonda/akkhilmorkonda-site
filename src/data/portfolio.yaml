@@ -272,10 +272,10 @@ experience:
 # ============================================================================
 projects:
 
-  - name: Non-invasive BP monitor for LVAD patients
+  - name: LVAD BP Monitor
     status: live   # moved from Coming soon to Things I've built (Akkhil, Dec 10, 2026); listed first as the most recent project
     tag: BME senior design, sponsored by Emory Hospital
-    text: Building the first at-home automated blood pressure cuff that doesn't rely on a pulse, for advanced heart failure and LVAD patients.
+    text: Building the first at-home automated blood pressure cuff that doesn't rely on a pulse, for advanced heart failure and LVAD patients. Clinical study in progress.
     facts:
       - Sponsored by Emory Hospital (confirmed Sept 25, 2026). No logo on the card (Akkhil removed it); Emory is in the hero logo strip.
       - "BME senior design team. Approach: multimodal sensor fusion of PPG, IMU and pressure. Status (Dec 10, 2026): final prototype; bench, healthy-volunteer and simulated-LVAD testing finished; now testing on LVAD patients in clinic at Emory under IRB."
