@@ -48,6 +48,7 @@ education:
 
 # Logo strip under the hero. Files in public/logos/ (Wikimedia Commons), one colour via CSS mask.
 logos:
+  - { name: Eight Sleep, src: /logos/eight-sleep.png, ratio: "245 / 99", h: 34 }   # Commons "Eight Sleep logo.png" (public domain, text only), inverted to alpha and cropped
   - { name: WHOOP, src: /logos/whoop.svg, ratio: "200 / 32", h: 20 }
   - { name: Avanos Medical, src: /logos/avanos-medical.svg, ratio: "1000 / 159", h: 20 }
   - { name: Georgia Tech, src: /logos/georgia-tech.svg, ratio: "720 / 162", h: 30 }
@@ -57,6 +58,13 @@ logos:
 #  EXPERIENCE
 # ============================================================================
 experience:
+
+  # Incoming role, Spring 2027 (Akkhil, Dec 10, 2026). No page or summary until it starts.
+  - company: Eight Sleep
+    role: Incoming, Spring 2027
+    dates: Jan 2027 to May 2027
+    open:
+      - Eight Sleep role title and team (row shows "Incoming, Spring 2027" for now)
 
   - slug: whoop
     company: WHOOP

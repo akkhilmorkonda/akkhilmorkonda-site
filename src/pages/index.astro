@@ -31,12 +31,17 @@ import { site, hero, logos, about, education, experience, projects, research } f
   <section id="experience" class="s-exp">
     <h2>Experience</h2>
     <div class="rows">
-      {experience.map(e => (
+      {experience.map(e => e.slug ? (
         <a class="row" href={`/experience/${e.slug}`}>
           <div class="who"><h3>{e.company}</h3><span>{e.role}</span><span class="d">{e.dates}</span></div>
           <p>{e.summary}</p>
           <span class="go" aria-hidden="true">See associated projects</span>
         </a>
+      ) : (
+        <div class="row soon">
+          <div class="who"><h3>{e.company}</h3><span>{e.role}</span><span class="d">{e.dates}</span></div>
+          {e.summary && <p>{e.summary}</p>}
+        </div>
       ))}
     </div>
   </section>
@@ -120,6 +125,9 @@ import { site, hero, logos, about, education, experience, projects, research } f
   .row p{font-size:16px;line-height:1.55;color:var(--fg2)}
   .row .go{align-self:center;font:12px var(--fm);color:var(--mu);transition:color .2s;white-space:nowrap}
   .row:hover .go{color:var(--ac)}
+  /* incoming role: no page yet, so no hover; the role line carries the accent */
+  .row.soon:hover{background:none}
+  .row.soon .who span:not(.d){color:var(--ac)}
   .bento{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-auto-flow:dense;gap:1px;background:var(--ln);border:1px solid var(--ln)}
   .bento.two{grid-template-columns:repeat(var(--n),1fr)}.bento.two .cell{min-height:280px}.bento.two .cell.feat{grid-row:auto}
   /* two panels: no featured treatment, both match */
