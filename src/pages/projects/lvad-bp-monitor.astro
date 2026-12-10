@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShowcaseProject from '../../components/ShowcaseProject.astro';
+import { entry, core } from '../../data/site.js';
+import '../../styles/case.css';
+const e = entry('projects', 'lvad-bp-monitor');
+---
+<Base title={e.page.title} crumb={e.page.crumb} section="Projects" description={e.page.description}>
+<div class="wrap"><a class="back" href="/#projects">Back to all projects</a></div>
+
+<ShowcaseProject c={core(e, 'bp')} role={e.page.roleLine} />
+
+</Base>

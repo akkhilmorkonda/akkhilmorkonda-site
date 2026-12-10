@@ -272,16 +272,40 @@ experience:
 # ============================================================================
 projects:
 
-  - name: LVAD BP Monitor
+  - name: Non-pulsatile BP Monitor
+    slug: lvad-bp-monitor
     status: live   # moved from Coming soon to Things I've built (Akkhil, Dec 10, 2026); listed first as the most recent project
     tag: BME senior design, sponsored by Emory Hospital
     text: Building the first at-home automated blood pressure cuff that doesn't rely on a pulse, for advanced heart failure and LVAD patients. Clinical study in progress.
+    page:
+      title: Non-pulsatile BP Monitor
+      crumb: Non-pulsatile BP Monitor
+      description: "Non-pulsatile BP Monitor, Georgia Tech BME senior design sponsored by Emory Hospital: an at-home automated blood pressure cuff for advanced heart failure and LVAD patients that fuses PPG, IMU and pressure sensing. Clinical study in progress."
+      headline: Non-pulsatile BP Monitor
+      roleLine: BME senior design, Georgia Tech, sponsored by Emory Hospital
+      lead: An at-home automated blood pressure cuff that doesn't rely on a pulse.
+      showcase: true
+      core:
+        - key: bp
+          title: Non-pulsatile BP Monitor
+          summary: At-home automated blood pressure cuff for advanced heart failure and LVAD patients.
+          what: The first at-home automated blood pressure cuff that doesn't rely on a pulse, built for advanced heart failure and LVAD patients.
+          why: Continuous-flow LVADs flatten the pulse that standard automated cuffs rely on, so these patients often cannot get a blood pressure reading at home.
+          how:
+            - Fused PPG, IMU and pressure sensing to estimate blood pressure without a pulse
+            - Took the design to a final prototype as a BME senior design team, sponsored by Emory Hospital
+            - Tested it on the bench, on healthy volunteers and on a simulated LVAD
+          stack: [PPG, IMU, Pressure sensing, Sensor fusion]
+          results:
+            - Final prototype built
+            - Bench, healthy-volunteer and simulated-LVAD testing complete
+            - Clinical study on LVAD patients in progress at Emory Hospital under IRB
     facts:
       - Sponsored by Emory Hospital (confirmed Sept 25, 2026). No logo on the card (Akkhil removed it); Emory is in the hero logo strip.
       - "BME senior design team. Approach: multimodal sensor fusion of PPG, IMU and pressure. Status (Dec 10, 2026): final prototype; bench, healthy-volunteer and simulated-LVAD testing finished; now testing on LVAD patients in clinic at Emory under IRB."
     open:
       - Akkhil's role on the team, team size, start date. Any results to share publicly (accuracy vs reference)?
-      - Deep-dive page later?
+      - Photos, CAD or data plots for the page (it has no figure yet).
 
   - name: MediScan
     slug: mediscan
