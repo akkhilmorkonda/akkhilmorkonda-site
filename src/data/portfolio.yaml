@@ -272,6 +272,17 @@ experience:
 # ============================================================================
 projects:
 
+  - name: Non-invasive BP monitor for LVAD patients
+    status: live   # moved from Coming soon to Things I've built (Akkhil, Dec 10, 2026); listed first as the most recent project
+    tag: BME senior design, sponsored by Emory Hospital
+    text: Fuses PPG, IMU and pressure sensing to read blood pressure in LVAD patients, whose continuous-flow pumps flatten the pulse that standard cuffs rely on. Now in clinical testing at Emory under IRB.
+    facts:
+      - Sponsored by Emory Hospital (confirmed Sept 25, 2026). No logo on the card (Akkhil removed it); Emory is in the hero logo strip.
+      - "BME senior design team. Approach: multimodal sensor fusion of PPG, IMU and pressure. Status (Dec 10, 2026): final prototype; bench, healthy-volunteer and simulated-LVAD testing finished; now testing on LVAD patients in clinic at Emory under IRB."
+    open:
+      - Akkhil's role on the team, team size, start date. Any results to share publicly (accuracy vs reference)?
+      - Deep-dive page later?
+
   - name: MediScan
     slug: mediscan
     status: live
@@ -379,16 +390,6 @@ projects:
       - "Accuracy verification: n = 20, paired t-tests at 25/50/75% PWB, p = 0.241, 0.490, 0.545 (no significant difference vs scale, within the 3% margin). Other report results (donning time under 3 min, failed IPX4 water test, $106 build / $172 price) are not shown on the site, per Akkhil."
       - Name stays "Insole" (Akkhil's call) though the final form is a sensor sock. Prototype nicknames from the report are not used on the site.
     sources: [Resume (Sept 2026), "DHF Final Design Report (Gait Keepers), from Akkhil (Oct 9, 2026)"]
-
-  - name: Non-invasive BP monitor for LVAD patients
-    status: live   # moved from Coming soon to Things I've built (Akkhil, Dec 10, 2026)
-    tag: Sponsored by Emory Hospital, in progress
-    text: Continuous-flow heart pumps flatten the pulse, so standard cuffs often cannot get a reading.
-    facts:
-      - Sponsored by Emory Hospital (confirmed Sept 25, 2026). No logo on the card (Akkhil removed it); Emory is in the hero logo strip.
-      - Title names the system being built; text gives the why. They must not repeat each other. The why is general clinical background, not a project claim.
-    open:
-      - Lab or team, role, approach.
 
   - name: Smart Respirator
     status: hidden   # off the homepage for now (Akkhil, Oct 9, 2026); page and data kept
