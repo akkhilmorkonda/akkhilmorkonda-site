@@ -41,7 +41,7 @@ import { site, hero, logos, about, education, experience, projects, research } f
         <div class="row soon">
           <div class="who"><h3>{e.company}</h3><span>{e.role}</span><span class="d">{e.dates}</span></div>
           <p>{e.summary}</p>
-          <span class="go">Coming soon</span>
+          <span class="go">Coming soon...</span>
         </div>
       ))}
     </div>
@@ -117,8 +117,9 @@ import { site, hero, logos, about, education, experience, projects, research } f
   .t em{font-style:normal;color:var(--mu);font-size:15px;margin-top:6px}
   .ta{margin-top:20px;font-size:15px;line-height:1.55;color:var(--fg2);max-width:80ch}
   .ta b{color:var(--fg);font-weight:600}
-  .rows{border-top:1px solid var(--ln)}
-  .row{display:grid;grid-template-columns:1fr 1.6fr auto;gap:32px;align-items:start;padding:32px 0;border-bottom:1px solid var(--ln);position:relative;transition:background .25s}
+  /* rows share one column grid (subgrid) so descriptions line up whatever the last label's length */
+  .rows{border-top:1px solid var(--ln);display:grid;grid-template-columns:1fr 1.6fr auto;column-gap:32px}
+  .row{grid-column:1/-1;display:grid;grid-template-columns:subgrid;gap:32px;align-items:start;padding:32px 0;border-bottom:1px solid var(--ln);position:relative;transition:background .25s}
   .row:hover{background:var(--sf)}
   .row h3{font:700 22px/1.1 var(--fd);text-transform:uppercase}
   .who span{display:block;margin-top:6px;font-size:14px;color:var(--mu)}
@@ -160,6 +161,7 @@ import { site, hero, logos, about, education, experience, projects, research } f
     .h-hero,.s-about.has-p,.labs{grid-template-columns:1fr}
     .h-hero{min-height:auto}
     .tiles{grid-template-columns:1fr 1fr}.t.wide{grid-column:1/3}
+    .rows{display:block}
     .row{grid-template-columns:1fr;gap:12px;padding-bottom:44px}
     .bento,.bento.two{grid-template-columns:1fr}.cell.feat{grid-row:auto}.bento.two .cell{min-height:220px}
     .cell p,.ta{font-size:16px}
