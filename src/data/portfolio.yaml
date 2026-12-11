@@ -59,12 +59,11 @@ logos:
 # ============================================================================
 experience:
 
-  # Incoming role, Spring 2027 (Akkhil, Dec 10, 2026). No page or summary until it starts.
+  # Incoming role (Akkhil, Dec 10, 2026). No page until it starts; the row says "Coming soon".
   - company: Eight Sleep
-    role: Incoming, Spring 2027
+    role: Hardware Test Engineering Intern
     dates: Jan 2027 to May 2027
-    open:
-      - Eight Sleep role title and team (row shows "Incoming, Spring 2027" for now)
+    summary: Incoming, Spring 2027.
 
   - slug: whoop
     company: WHOOP
