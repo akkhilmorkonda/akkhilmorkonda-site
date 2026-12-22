@@ -1,4 +1,7 @@
 ---
+// the two fonts on the first screen are preloaded so headlines do not swap in late
+import fDisplay from '@fontsource/unbounded/files/unbounded-latin-700-normal.woff2?url';
+import fBody from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
 import '@fontsource/unbounded/latin-500.css';
 import '@fontsource/unbounded/latin-700.css';
 import '@fontsource/manrope/latin-400.css';
@@ -7,11 +10,21 @@ import '@fontsource/manrope/latin-600.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '../styles/global.css';
+import { existsSync } from 'node:fs';
+import NextPage from '../components/NextPage.astro';
 import { site } from '../data/site.js';
-interface Props { title?: string; description?: string; crumb?: string; section?: string; }
-const { title, description = site.description, crumb, section = 'Experience' } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : site.name;
+interface Props { title?: string; description?: string; crumb?: string; section?: string; noindex?: boolean; }
+const { title, description = site.description, crumb, section = 'Experience', noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Biomedical engineer at Georgia Tech`;
 const path = Astro.url.pathname;
+const url = new URL(path, Astro.site).href;
+// link preview image: public/og/<slug>.jpg from tools/make-og.mjs, else the homepage one
+const slug = path.replace(/\/$/, '').split('/').pop() || 'home';
+const og = new URL(existsSync(`public/og/${slug}.jpg`) ? `/og/${slug}.jpg` : '/og/home.jpg', Astro.site).href;
+const person = { '@type': 'Person', '@id': `${Astro.site}#person`, name: site.name, url: Astro.site!.href, description: site.description, affiliation: { '@type': 'CollegeOrUniversity', name: 'Georgia Institute of Technology' }, sameAs: [site.linkedin, site.github].filter(Boolean) };
+const ld = { '@context': 'https://schema.org', '@graph': crumb
+  ? [{ '@type': 'WebPage', name: fullTitle, description, url, author: person }, { '@type': 'BreadcrumbList', itemListElement: [[site.name, Astro.site!.href], [section, `${Astro.site}#${section.toLowerCase()}`], [crumb, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }]
+  : [{ '@type': 'ProfilePage', name: fullTitle, url, mainEntity: person }] };
 ---
 <!doctype html>
 <html lang="en">
@@ -20,20 +33,29 @@ const path = Astro.url.pathname;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={new URL(path, Astro.site)} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+  <link rel="preload" href={fDisplay} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={fBody} as="font" type="font/woff2" crossorigin />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content={new URL(path, Astro.site)} />
+  <meta property="og:url" content={url} />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0e0e0f" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />}
   <script is:inline>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fx")</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nv">
     <a class="lg" href="/">AKKHIL MORKONDA</a>
-    {crumb ? <span class="crumb">{section} / <b>{crumb}</b></span> : <>
+    {crumb ? <span class="crumb"><a href={`/#${section.toLowerCase()}`}>{section}</a> / <b>{crumb}</b></span> : <>
       <button class="menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav id="primary-nav" aria-label="Primary">
         <a href="/#about">About</a><a href="/#education">Education</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#research">Research</a>
@@ -41,11 +63,11 @@ const path = Astro.url.pathname;
     <a class="cta" href={`mailto:${site.email}`}>Email me</a>
     <i class="nv-prog" aria-hidden="true"></i>
   </header>
-  <main id="main"><slot /></main>
+  <main id="main"><slot />{crumb && <NextPage />}</main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer class="foot">
     <span>Akkhil Morkonda, {new Date().getFullYear()}</span>
-    <span><a href={site.linkedin}>LinkedIn</a></span>
+    <span class="foot-l"><a href={`mailto:${site.email}`}>Email</a><a href={site.linkedin}>LinkedIn</a></span>
   </footer>
   <script>
     import '../scripts/scroll-fx.js';

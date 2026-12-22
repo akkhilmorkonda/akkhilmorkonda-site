@@ -1,0 +1,9 @@
+---
+// Closes every deep dive: one link to the next page, in homepage order (experience, projects,
+// research, then back to the first), so no page is a dead end. Rendered by Base.
+import { sequence } from '../data/site.js';
+const here = Astro.url.pathname.replace(/\/$/, '');
+const i = sequence.findIndex(s => s.href === here);
+const n = i < 0 ? null : sequence[(i + 1) % sequence.length];
+---
+{n && <nav class="nx" aria-label="Next page"><a href={n.href}><span class="nx-k">Next</span><span class="nx-t">{n.title}</span><span class="nx-s">{n.sub}</span></a></nav>}

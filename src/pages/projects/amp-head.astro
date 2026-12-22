@@ -5,7 +5,7 @@ import { entry } from '../../data/site.js';
 import '../../styles/case.css';
 const e = entry('projects', 'amp-head');
 ---
-<Base title={e.page.title} crumb={e.page.crumb} section="Projects" description={e.page.description}>
+<Base title={e.page.title} crumb={e.page.crumb} section="Projects" noindex description={e.page.description}>
 <div class="wrap"><a class="back" href="/#projects">Back to all projects</a></div>
 <div class="wrap"><CaseHero e={e} />
 

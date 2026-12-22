@@ -14,10 +14,13 @@
 .stick canvas{width:100%;height:100%;display:block}
 .steps{padding:clamp(24px,4vw,56px) clamp(16px,3vw,48px) 0 clamp(28px,3.2vw,56px);border-left:1px solid var(--ln);display:flex;flex-direction:column;gap:6px;justify-content:center}
 .steps h2{font-size:clamp(22px,2.2vw,30px);margin-bottom:18px}
-.st{padding:14px 0 14px 16px;border-left:2px solid var(--ln);opacity:.38;transition:opacity .35s,border-color .35s}
-.st.on{opacity:1;border-color:var(--ac)}
-.st b{display:block;font:600 16px var(--fb)}
-.st p{margin-top:4px;font-size:14px;line-height:1.5;color:var(--mu)}
+.st{padding:14px 0 14px 16px;border-left:2px solid var(--ln);transition:border-color .35s}
+.st.on{border-color:var(--ac)}
+.st b{display:block;font:600 16px var(--fb);color:var(--mu);transition:color .35s}.st.on b{color:var(--fg)}
+.st p{margin-top:4px;font-size:14px;line-height:1.5;color:#7e7e7a;transition:color .35s}.st.on p{color:var(--fg2)}
+/* 3D canvases fade in once their first frame is drawn; .nogl (near.js) drops the 3D view and shows every step */
+.stick canvas,.hand-v canvas{opacity:0;transition:opacity .6s}.stick canvas.ready,.hand-v canvas.ready{opacity:1}
+.explode.nogl{height:auto}.nogl .stick{position:static;height:auto;grid-template:none/1fr}.nogl .stick canvas,.nogl .prog,.explode.nogl .loading{display:none}.hand-v.nogl .ctl,.hand-v.nogl canvas{display:none}.hand-v.nogl .cv{height:120px;cursor:auto}.explode.nogl .st{display:block}.nogl .steps{border-left:0;padding-block:40px}
 .prog{position:absolute;left:0;bottom:0;height:2px;background:var(--ac);width:0}
 /* volume */
 .vol{padding:120px 0 40px;border-top:1px solid var(--ln)}
@@ -172,7 +175,7 @@ input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
 .pchan{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;background:var(--bg);border:0;border-right:1px solid var(--ln);color:var(--fg);font:600 13px var(--fb);cursor:pointer;transition:background .2s}
 .pchan:last-child{border-right:0}
 .pchan:hover{background:var(--sf)}
-.pchan b{font:500 11px var(--fm);color:var(--mu);letter-spacing:.06em}
+.pchan b{font:500 12px var(--fm);color:var(--mu);letter-spacing:.02em}
 .pchan.leak b{color:#ff5a5a}
 .pchan.cut span{color:#ff5a5a}
 @media (max-width:600px){.pgrid{grid-template-columns:repeat(5,1fr)}.pchan:nth-child(5){border-right:0}.pchan:nth-child(-n+5){border-bottom:1px solid var(--ln)}}
@@ -260,7 +263,7 @@ input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
 .sp-head h2,.sp-head h1{font-size:clamp(21px,5.6vw,46px)}
 .sp.sp-top{border-top:0;margin-top:0;padding-top:48px}
 .sp-head .role{margin-top:14px;font:500 15px var(--fm);color:var(--mu)}
-.sp h3{font:500 12px var(--fm);color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.sp h3,.sp h2.q{font:500 12px var(--fm);color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
 .sp-qs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln);border:1px solid var(--ln);margin-top:32px}
 .sp-q{background:var(--bg);padding:22px 20px}
 .sp-q p{font-size:16px;line-height:1.6;color:var(--fg)}
@@ -271,9 +274,9 @@ input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
 .sp .demo{margin-top:36px}
 .sp .explode{margin-top:48px}
 .sp .vol{padding:64px 0 8px}
-.sp .bat{padding:0;border:0}
+.sp .bat{padding-block:0;padding-inline:clamp(16px,4vw,56px);border:0}
 .sp-res{margin-top:40px;background:#101a15;border:1px solid var(--ln);padding:22px 20px}
-.sp-res h3{color:var(--ac)}
+.sp-res h3,.sp-res h2.q{color:var(--ac)}
 .sp-res ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 28px}
 .sp-res li{position:relative;padding-left:14px;font-size:16px;line-height:1.5;color:var(--fg)}
 .sp-res li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:var(--ac)}
@@ -285,6 +288,7 @@ input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
 .xrow h3{font:600 17px/1.3 var(--fb)}
 .xrow p{font-size:15px;line-height:1.55;color:var(--fg2)}
 @media (max-width:900px){.xrow{grid-template-columns:1fr;gap:8px}.core-sec{padding:80px 0 48px}}
+.sp:has(+ .nx){padding-bottom:120px}   /* single-project pages with nothing after the results */
 /* tech stack tags (core projects and additional projects) */
 .stack{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .stack li{font:500 12px/1 var(--fm);color:var(--fg2);border:1px solid var(--ln);padding:6px 8px}

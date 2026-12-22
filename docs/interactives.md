@@ -3,7 +3,7 @@
 Entry facts, copy, sources and open questions live in `src/data/portfolio.yaml`. This file only records how the custom visuals work. Every simulated visual carries an "illustrative" caption.
 
 ## WHOOP (`/experience/whoop`)
-- **Rendering** (Sept 27, 2026): `mkStudio()` in `whoop-common.js`. Half-float 4x MSAA buffer, bloom threshold 4.5 (only LEDs driven to about 8 bloom), ACES filmic tone mapping, background colour solved so the canvas matches the page after tone mapping, PMREM studio environment of softbox strips (edge highlights on black anodize), PCF shadows with radius, contact shadow on a faint floor pool (re-rendered only when parts move; the pool's gradient fill was commented out by accident until Sept 27, 2026, so keep its tone low, about .008, or it shows a horizon arc), physically based material recipes (`PBR`) with a shared noise roughness map. MediScan still uses the older `mkPipe()`.
+- **Rendering** (Sept 27, 2026): `mkStudio()` in `whoop-common.js`. Half-float 4x MSAA buffer, bloom threshold 4.5 (only LEDs driven to about 8 bloom), ACES filmic tone mapping, background colour solved so the canvas matches the page after tone mapping, PMREM studio environment of softbox strips (edge highlights on black anodize), PCF shadows with radius, contact shadow on a faint floor pool (re-rendered only when parts move; the pool's gradient fill was commented out by accident until Sept 27, 2026, and its alpha map needs a black base because three reads the green channel; without it the pool was a solid disc with a hard horizon edge, fixed Dec 22, 2026), physically based material recipes (`PBR`) with a shared noise roughness map. Every 3D scene uses it since Dec 22, 2026 (`mkPipe()` removed).
 - **Performance** (Sept 27, 2026; measured at 1x, 962 x 836 canvas):
   - **Result:** frame time went from 14 to 18 ms down to 8 to 10 ms (the zoom is about 11 ms), and draw calls from about 480 to about 100.
   - **Merged meshes:** within each explode group, opaque meshes sharing a material are merged at load, so highlights stay per group.
@@ -11,6 +11,7 @@ Entry facts, copy, sources and open questions live in `src/data/portfolio.yaml`.
   - **Zoom-only effects:** bloom, the particle cone and the LED halos run only during the zoom. They render once on the first frame so no shader compiles mid-scroll. Keep the point light always on: toggling a light recompiles every material.
   - **One output pass:** ACES and sRGB share a single full-screen pass.
   - **Adaptive resolution:** `P.adapt()` steps the pixel ratio down by 0.25, never below 1, only if frames average over 24 ms.
+- **Loading** (Dec 22, 2026): scenes import within 800 px of the screen (`near.js`). `P.warm()` compiles all shaders in parallel in the background before the first frame; three r149 otherwise waits on them one by one. Longest freeze on Akkhil's laptop: 2,468 ms before, 277 ms after.
 - **Dev capture hook:** in `npm run dev`, `window.__tb.shot(progress, t)` renders a given scroll position so frames can be saved for review, and `__tb.bench(progress)` returns ms per frame, draw calls and shader compiles (both stripped from production builds).
 - **Exploded testbed** (`testbed.js`, scroll, 6 steps): blackout enclosure, breadboard + K-Cube controllers, Thorlabs 3-axis stage, precision fixture, fiber + Feasa analysers, WHOOP 5.0. Steps 1 to 5 share the first 70% of the scroll (section is 600vh, about 70vh per step). The zoom onto the lit DUT then holds for the last 30% (about 150vh): the camera slowly orbits the pod and the light field rises with scroll, before the project Results. Camera pulls back on narrow canvases so the rig stays in frame. Enclosure panels and frame bars on the camera side cut away as the camera orbits. Lit LEDs get a coloured halo sprite each, because ACES turns the bright dies white. No caption (Akkhil removed it, Sept 27, 2026).
 - **Battery check** (`battery.js`, simplified at Akkhil's request): Healthy / Bad capacitor toggle, spectrum, PASS/FLAG.
@@ -33,7 +34,7 @@ Entry facts, copy, sources and open questions live in `src/data/portfolio.yaml`.
 
 ## GT Medical Robotics (`/experience/gt-medical-robotics`, showcase with one project since Oct 8, 2026)
 - **Hand CAD explode** (`gt-hand.js`):
-  - **Model:** the team's `PhantomLimb.stl` (Akkhil, Oct 8, 2026; OK to publish), converted by `tools/hand-to-glb.py` into `public/models/hand.glb`. 290k to 97k triangles, 1.75 MB, 22 nodes: palm, palm_hw, backplate, thumb base, proximal and distal, and f1 to f4 base, proximal, middle and distal.
+  - **Model:** the team's `PhantomLimb.stl` (Akkhil, Oct 8, 2026; OK to publish), converted by `tools/hand-to-glb.py` into `public/models/hand.glb`. 290k to 97k triangles, 366 KB after `tools/compress-glb.mjs`, 22 nodes: palm, palm_hw, backplate, thumb base, proximal and distal, and f1 to f4 base, proximal, middle and distal.
   - **Rendering:** the `mkStudio` pipeline with a floor and contact shadow.
   - **Controls:** drag or arrow keys rotate. The Explode slider sends parts out along the line from the palm centre; the back plate lifts off and the hardware drops out the front.
   - **Colours:** all printed parts white, satin metal hardware. Shows the whole STL with no "my parts" split (Akkhil's call, Oct 8, 2026).
@@ -42,7 +43,7 @@ Entry facts, copy, sources and open questions live in `src/data/portfolio.yaml`.
 - The old placeholder `prosthesis.js` arm was removed.
 
 ## MediScan (`/projects/mediscan`)
-- **CAD explode** (`mediscan-explode.js`): real PCB CAD from the team's Altium STEP files, converted by `tools/cad-to-glb.py` into `public/models/*.glb` (one mesh per part group). Chip, heater plate and stacking are simplified blocks. Loaded lazily near the section.
+- **CAD explode** (`mediscan-explode.js`): real PCB CAD from the team's Altium STEP files, converted by `tools/cad-to-glb.py` into `public/models/*.glb` (one mesh per part group). Chip, heater plate and stacking are simplified blocks. Loaded lazily near the section. On the studio renderer since Dec 22, 2026: green solder mask, metal shields, copper heater trace, a blue halo sprite per LED. No floor, because the optical step looks up from underneath. Dev hook: `__ms.shot(progress)`.
 - **Sensing stack** (`mediscan-sense.js`): one channel in cross-section plus four amplification curves over 20 minutes; sample, heater on/off, channel select, time scrubber; RNase P control gates validity.
 - **Page (Oct 9, 2026):** a showcase with three subsystems: Closed-loop heating (the CAD explode is its demo), Fluorescence sensing (the sensing chart is its demo) and PCBs and power (no demo).
 - **Gallery:** "From the build" shows Akkhil's four images as `public/images/mediscan-*.webp`: housing photo, housing drawing, fluorescence schematic and fluorescence PCB layout. Each opens full size.

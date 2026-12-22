@@ -52,6 +52,13 @@ export const { site, hero, about, education, logos, experience, research } = dat
 export const projects = data.projects.filter(p => p.status === 'live');
 export const inProgress = data.projects.filter(p => p.status === 'in-progress');
 
+/** Every live deep dive in homepage order: { href, title, sub, img }. Drives the Next link, the 404 list and link previews. */
+export const sequence = [
+  ...experience.filter(e => e.slug).map(e => ({ href: `/experience/${e.slug}`, title: e.company, sub: e.role })),
+  ...projects.filter(p => p.slug).map(p => ({ href: `/projects/${p.slug}`, title: p.name, sub: p.tag })),
+  ...research.filter(r => r.slug).map(r => ({ href: `/research/${r.slug}`, title: r.lab, sub: r.role })),
+];
+
 /** Core project by key within a deep dive: core(e, 'optical'). */
 export const core = (e, key) => { const c = e.page.core?.find(x => x.key === key); if (!c) throw new Error('No core project ' + key + ' in ' + e.page.title); return c; };
 

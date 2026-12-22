@@ -6,21 +6,23 @@
 const { c, role } = Astro.props;
 // hyphenated words in the page h1 never split at the hyphen on wide screens (CLAUDE.md)
 const words = c.title.split(' ');
+// labels sit one level under the title: h2 when the title is the page's h1
+const L = role ? 'h2' : 'h3';
 ---
 <section class={`sp${role ? ' sp-top' : ''}`} id={c.key}>
   <div class="wrap">
     <header class="sp-head">{role ? <><h1>{words.map((w, i) => <>{w.includes('-') ? <span class="nw">{w}</span> : w}{i < words.length - 1 ? ' ' : ''}</>)}</h1><div class="role">{role}</div></> : <h2>{c.title}</h2>}</header>
     <div class="sp-qs">
-      <div class="sp-q"><h3>What</h3><p>{c.what}</p></div>
-      <div class="sp-q"><h3>Why</h3><p>{c.why}</p></div>
+      <div class="sp-q"><L class="q">What</L><p>{c.what}</p></div>
+      <div class="sp-q"><L class="q">Why</L><p>{c.why}</p></div>
     </div>
-    <div class="sp-how"><h3>How</h3>
+    <div class="sp-how"><L class="q">How</L>
       <ul class="pts">{c.how.map(h => <li>{h}</li>)}</ul>
       {c.stack && <ul class="stack" aria-label="Tech stack">{c.stack.map(t => <li>{t}</li>)}</ul>}
     </div>
   </div>
   <slot name="demo" />
   <div class="wrap">
-    <div class="sp-res"><h3>Results</h3><ul>{c.results.map(r => <li>{r}</li>)}</ul></div>
+    <div class="sp-res"><L class="q">Results</L><ul>{c.results.map(r => <li>{r}</li>)}</ul></div>
   </div>
 </section>

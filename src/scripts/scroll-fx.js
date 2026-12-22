@@ -7,7 +7,7 @@ if (root.classList.contains('fx')) {
   const below = el => el.getBoundingClientRect().top > vh() * 0.92;
 
   // 1. Headlines: split into words that rise out of a mask when the heading enters.
-  const heads = [...document.querySelectorAll('main h2')].filter(h => below(h) && [...h.childNodes].every(n => n.nodeType === 3));
+  const heads = [...document.querySelectorAll('main h2:not(.q)')].filter(h => below(h) && [...h.childNodes].every(n => n.nodeType === 3));
   heads.forEach(h => {
     h.setAttribute('aria-label', h.textContent.trim());
     h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="wr" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ');
@@ -28,7 +28,6 @@ if (root.classList.contains('fx')) {
     const txt = el.textContent.trim(), m = txt.match(/^(\D*?)(\d+(?:\.\d+)?)(.*)$/);
     if (!m) return;
     const [, pre, num, post] = m, to = parseFloat(num), dec = (num.split('.')[1] || '').length, t0 = performance.now(), dur = 1300;
-    el.setAttribute('aria-label', txt);
     const tick = t => {
       const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(2, -10 * k);
       el.textContent = pre + (k < 1 ? (to * e).toFixed(dec) : num) + post;
@@ -47,8 +46,8 @@ if (root.classList.contains('fx')) {
 
   // 4. Scrubbed statement: words light up in reading order as it scrolls through the viewport.
   const scrubs = [...document.querySelectorAll('.statement')].map(el => {
-    el.setAttribute('aria-label', el.textContent.trim());
-    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+    const txt = el.textContent.trim();
+    el.innerHTML = `<span class="vh">${txt}</span>` + txt.split(/\s+/).map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
     el.classList.add('scrub');
     return { el, words: [...el.querySelectorAll('.w')] };
   });
