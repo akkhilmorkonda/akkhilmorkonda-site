@@ -21,7 +21,7 @@ const gallery = [
   <Fragment slot="demo">
 <section class="explode" id="msExplode"><div class="stick"><canvas id="msRig" role="img" aria-label="Exploded 3D model of the MediScan NAAT module: control and power board, sensing board, microfluidic chip and heating plate"></canvas>
   <div class="steps"><h2>Inside the NAAT module</h2>
-    <div class="st"><b>The stack</b><p>A control board, a sensing board, the microfluidic chip and a heating plate. NAAT amplifies genetic material at a constant 65°C, so it needs no PCR hardware.</p></div>
+    <div class="st on"><b>The stack</b><p>A control board, a sensing board, the microfluidic chip and a heating plate. NAAT amplifies genetic material at a constant 65°C, so it needs no PCR hardware.</p></div>
     <div class="st"><b>Control and power</b><p>An ESP32 runs the heater loop and the optics. USB-C and a solar cell charge a 5000 mAh LiPo; a 2.4" display and buttons run the test.</p></div>
     <div class="st"><b>Heater drive</b><p>A boost converter lifts the 3.3V rail to 5V for the heater, switched low-side by a MOSFET under PWM. A soldered thermal fuse cuts power on runaway.</p></div>
     <div class="st"><b>Four optical channels</b><p>Underneath, each channel pairs a blue LED with a Vishay TEMD6200 photodiode, both facing the chip. Detection works in reflection.</p></div>
@@ -74,6 +74,7 @@ const gallery = [
 
 </Base>
 <script>
-  import '../../scripts/mediscan-explode.js';
+  import { near } from '../../scripts/near.js';
   import '../../scripts/mediscan-sense.js';
+  near(document.getElementById('msExplode'), () => import('../../scripts/mediscan-explode.js'));
 </script>

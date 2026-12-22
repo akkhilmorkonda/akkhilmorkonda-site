@@ -1,7 +1,7 @@
 // GT Medical Robotics: the team's hand CAD (wrist and palm by Akkhil) as an exploded view.
 // public/models/hand.glb comes from tools/hand-to-glb.py: one node per part, millimetres, fingers along +y.
-// Drag to rotate; the Explode slider pulls parts out from the palm. All printed parts white PLA. Loaded lazily when the section nears the viewport.
-import { THREE } from './three-lib.js';
+// Drag to rotate; the Explode slider pulls parts out from the palm. All printed parts white PLA. Imported by near.js when the section nears the viewport.
+import { THREE, loadModel } from './three-lib.js';
 import { RM, AC, mkStudio, PBR } from './whoop-common.js';
 const cv = document.getElementById('handCv');
 if (cv) {
@@ -29,12 +29,12 @@ if (cv) {
   cv.addEventListener('keydown', e => { const k = { ArrowLeft: -.12, ArrowRight: .12 }[e.key]; if (k) { yaw += k; spin = false; dirty = true; e.preventDefault(); } });
 
   function load() {
-    new THREE.GLTFLoader().load('/models/hand.glb', g => {
-      const meshes = []; g.scene.traverse(m => { if (m.isMesh) meshes.push(m); });
+    loadModel('/models/hand.glb').then(async scene => {
+      const meshes = []; scene.traverse(m => { if (m.isMesh) meshes.push(m); });
       // hand stands on its wrist: lift so the lowest point sits on the floor, centre in x and z
-      const bb = new THREE.Box3().setFromObject(g.scene), c = bb.getCenter(new THREE.Vector3());
-      g.scene.position.set(-c.x, -bb.min.y + 6, -c.z); root.add(g.scene); g.scene.updateMatrixWorld(true);
-      const palmC = new THREE.Box3().setFromObject(meshes.find(m => m.name === 'palm') || g.scene).getCenter(new THREE.Vector3());
+      const bb = new THREE.Box3().setFromObject(scene), c = bb.getCenter(new THREE.Vector3());
+      scene.position.set(-c.x, -bb.min.y + 6, -c.z); root.add(scene); scene.updateMatrixWorld(true);
+      const palmC = new THREE.Box3().setFromObject(meshes.find(m => m.name === 'palm') || scene).getCenter(new THREE.Vector3());
       meshes.forEach(m => {
         const name = m.name || m.parent?.name || '';
         m.material = name === 'palm_hw' ? hw() : white();
@@ -44,10 +44,10 @@ if (cv) {
         const dir = pc.clone().sub(palmC); if (name === 'backplate') dir.set(0, 0, 70); if (name === 'palm_hw') dir.set(0, -10, -60); if (name === 'palm') dir.set(0, 0, 0);
         parts.push({ m, home: m.position.clone(), dir: dir.multiplyScalar(name.startsWith('f') || name.startsWith('thumb') ? .9 : 1) });
       });
-      ready = true; if (note) note.remove(); P.shadow(); dirty = true;
-    }, undefined, () => { if (note) note.textContent = 'Model failed to load.'; });
+      await P.warm(); ready = true; cv.classList.add('ready'); if (note) note.remove(); P.shadow(); dirty = true;
+    }).catch(() => { if (note) note.textContent = 'Model failed to load.'; });
   }
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '600px' }).observe(cv);
+  load();   // this module is only imported near the viewport (near.js)
   new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(cv);
 
   let lastShadow = -1;
@@ -69,7 +69,7 @@ if (cv) {
 
   // dev-only: render a frame, or a transparent square hero render (stripped from production builds)
   if (import.meta.env.DEV) window.__gt = {
-    load() { if (!ready) load(); }, ready: () => ready, S,
+    ready: () => ready, S,
     shot(e = ex, y = yaw) { exT = ex = e; yaw = y; spin = false; pose(0); P.shadow(); P.render(); return cv; },
     hero(e = 0, y = -.55, px = 1100) {
       exT = ex = e; yaw = y; spin = false; pose(0); const r = P.r, w = cv.width, h = cv.height, a = cam.aspect;

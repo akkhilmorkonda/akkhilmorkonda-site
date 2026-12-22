@@ -19,4 +19,7 @@ const e = entry('experience', 'gt-medical-robotics');
 </ShowcaseProject>
 
 </Base>
-<script>import '../../scripts/gt-hand.js';</script>
+<script>
+  import { near } from '../../scripts/near.js';
+  near(document.querySelector('.hand-v'), () => import('../../scripts/gt-hand.js'), '700px 0px');
+</script>

@@ -1,5 +1,4 @@
-import { THREE } from './three-lib.js';
-import { RM, AC, mkRenderer, fit, mkPipe, makePod } from './whoop-common.js';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ================= BATTERY DIAGNOSTICS (simplified) ================= */
 (()=>{const FS=1000,N=512,TWO=Math.PI*2;
  const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();

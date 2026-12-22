@@ -2,16 +2,8 @@ import { THREE } from './three-lib.js';
 
 export const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const AC=0x16ec9a;
-export function mkRenderer(cv){const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.outputEncoding=THREE.sRGBEncoding;return r}
 export function fit(r,cam,cv,comp){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const c=r.domElement;if(c.width!==Math.floor(w*r.getPixelRatio())||c.height!==Math.floor(h*r.getPixelRatio())){r.setSize(w,h,false);if(comp)comp.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}}
-// higher-fidelity pipeline: PBR env lighting, soft shadows, bloom on emissive LEDs
-export function mkPipe(cv,S,cam,o={}){const r=mkRenderer(cv);r.physicallyCorrectLights=false;r.shadowMap.enabled=!!o.shadows;r.shadowMap.type=THREE.PCFSoftShadowMap;
- const pm=new THREE.PMREMGenerator(r);S.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;
- const comp=new THREE.EffectComposer(r);comp.addPass(new THREE.RenderPass(S,cam));
- r.setClearColor(new THREE.Color().setRGB(.0044,.0044,.0048),1);const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(512,512),o.bloom??.7,.45,.985);comp.addPass(bloom);comp.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));
- let tuned=false;return {r,comp,bloom,render(){if(!tuned){tuned=true;S.traverse(m=>{if(m.isMesh&&m.material&&'envMapIntensity' in m.material&&!m.userData.keepEnv)m.material.envMapIntensity=o.env??.45})}fit(r,cam,cv,comp);comp.render()}}}
-
-/* ---------- studio pipeline (used by the WHOOP testbed) ----------
+/* ---------- studio pipeline (every 3D scene on the site) ----------
    Half-float, 4x MSAA scene buffer -> bloom (only HDR values above 1, i.e. lit LEDs) -> ACES filmic
    tone mapping -> sRGB. Lit by a PMREM environment of softbox strips so metal edges catch crisp
    highlights. Material colours below are linear values (r149 legacy colour mode uses them as-is). */
@@ -107,6 +99,25 @@ export function slab(w, d, h, r, b, mat, holes = []) {
   g.rotateX(-Math.PI / 2); g.translate(0, b, 0);
   const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m;
 }
+// Compile every material's shader in the background before the first frame. three r149 reads each program's
+// uniforms right after linking it, which makes the browser wait for that shader; one after another they froze
+// the page for over 2 s on the WHOOP testbed. Here those reads are held back while the driver compiles in
+// parallel (KHR_parallel_shader_compile), then filled in. Without the extension the first render compiles as
+// before. Uses r149 internals (package.json pins 0.149.x): recheck if three is ever upgraded.
+async function warmShaders(r, S, cam, target) {
+  const gl = r.getContext(), ext = gl.getExtension('KHR_parallel_shader_compile'); if (!ext) return;
+  const read = gl.getProgramParameter, had = new Set(r.info.programs), rt0 = r.getRenderTarget();
+  r.debug.checkShaderErrors = false;
+  gl.getProgramParameter = (p, q) => q === gl.ACTIVE_UNIFORMS || q === gl.ACTIVE_ATTRIBUTES ? 0 : read.call(gl, p, q);
+  try { r.setRenderTarget(target); r.compile(S, cam); } finally { delete gl.getProgramParameter; r.setRenderTarget(rt0); }
+  const made = r.info.programs.filter(p => !had.has(p));
+  while (!gl.isContextLost() && made.some(p => !gl.getProgramParameter(p.program, ext.COMPLETION_STATUS_KHR))) await new Promise(f => setTimeout(f, 16));
+  made.forEach(p => { const u = p.getUniforms(), full = new u.constructor(gl, p.program); u.seq = full.seq; u.map = full.map; });
+  S.traverse(m => [].concat(m.material || []).forEach(mat => {
+    const pr = r.properties.get(mat), u = pr.currentProgram && pr.currentProgram.getUniforms();
+    if (u) pr.uniformsList = u.constructor.seqWithValue(u.seq, pr.uniforms);
+  }));
+}
 export function mkStudio(cv, S, cam, o = {}) {
   const pr = Math.min(2, devicePixelRatio), exposure = o.exposure ?? 1;
   const r = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: true, powerPreference: 'high-performance' });
@@ -127,6 +138,7 @@ export function mkStudio(cv, S, cam, o = {}) {
     // faint studio floor pool under the rig, fading out to the page background
     const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
     [[0, 1], [.2, .6], [.45, .2], [.7, .05], [.9, 0]].forEach(([p, a]) => gr.addColorStop(p, `rgba(255,255,255,${a})`));   // fades out well before the plane edge: no horizon line
+    x.fillStyle = '#000'; x.fillRect(0, 0, 256, 256);   // alphaMap reads the green channel, not alpha: without a black base the pool is a solid disc with a hard edge
     x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(o.floor.size, o.floor.size).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: lin(o.floor.tone ?? .02), alphaMap: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
     floor.position.y = o.floor.y - .5; floor.renderOrder = 0; S.add(floor);
@@ -138,13 +150,14 @@ export function mkStudio(cv, S, cam, o = {}) {
     if (!(dt > 0 && dt < 250)) return; ema += (dt - ema) * .05;
     if (++n > 90 && ema > 24 && prNow > 1) { prNow = Math.max(1, prNow - .25); r.setPixelRatio(prNow); comp.setPixelRatio(prNow); n = 60; ema = 16; }
   };
+  const tune = () => { if (tuned) return; tuned = true; S.traverse(m => { if (m.isMesh && m.material && 'envMapIntensity' in m.material && !m.userData.keepEnv) m.material.envMapIntensity = o.env ?? 1; }); };
   return {
     r, comp, bloom, adapt,
+    warm: () => { tune(); return warmShaders(r, S, cam, comp.renderTarget1); },   // await before the first render()
     shadow: () => { r.shadowMap.needsUpdate = true; shadow && shadow(); },   // call when parts move (the shadow map is not redrawn every frame)
     exclude: (...m) => ex.push(...m),        // objects kept out of the contact shadow (glass, fades, glows)
     render() {
-      if (!tuned) { tuned = true; S.traverse(m => { if (m.isMesh && m.material && 'envMapIntensity' in m.material && !m.userData.keepEnv) m.material.envMapIntensity = o.env ?? 1; }); }
-      fit(r, cam, cv, comp); comp.render();
+      tune(); fit(r, cam, cv, comp); comp.render();
     },
   };
 }

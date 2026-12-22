@@ -176,7 +176,7 @@ import { RM, AC, mkStudio, PBR, makePod, rrShape, slab } from './whoop-common.js
   // cutaway: enclosure panels between the camera and the rig fade out
   const v=V(cam.position.x,0,cam.position.z).normalize();panels.forEach(({n,m})=>{const d=v.dot(n),op=.85*(1-sm(clamp((d+.3)/.45)))*fade;m.opacity=op;m.depthWrite=op>.84;m.visible=op>.01});
   bars.forEach(({n,m,c})=>{const op=(c?1-sm(clamp((v.dot(n)-.3)/.3)):1)*fade;m.opacity=op;m.depthWrite=op>.99;m.visible=op>.01})}
- requestAnimationFrame(frame);
+ P.warm().then(()=>{cv.classList.add('ready');requestAnimationFrame(frame)});
  // dev-only capture hook for reviewing renders (stripped from production builds)
  if(import.meta.env.DEV)window.__tb={shot(p,t=0){sp=p;shSp=-1;pose(p,t);P.shadow();shSp=p;P.render();warm=true;return cv},
   // time n full frames at progress p (GPU-synced with a 1 px read), with draw-call counts
