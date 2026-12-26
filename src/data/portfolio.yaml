@@ -284,6 +284,8 @@ projects:
     status: live   # moved from Coming soon to Things I've built (Akkhil, Dec 10, 2026); listed first as the most recent project
     tag: BME senior design, sponsored by Emory Hospital
     text: Building the first at-home automated blood pressure cuff that doesn't rely on a pulse, for advanced heart failure and LVAD patients. Clinical study in progress.
+    stat: ±5 mmHg
+    statLabel: vs a traditional cuff in verification
     page:
       title: Non-pulsatile BP Monitor
       crumb: Non-pulsatile BP Monitor
@@ -324,6 +326,8 @@ projects:
     feature: true
     tag: I2CE Lab VIP, team lead, 2025 to present
     text: "Portable point-of-care diagnostics for low-resource clinics. Led the electromechanical design: 65°C closed-loop heating, four-channel optical detection and a solar-charged power board."
+    stat: ±0.5°C
+    statLabel: held at 65°C by the PID loop
     page:
       title: MediScan
       crumb: MediScan
@@ -395,6 +399,8 @@ projects:
     status: live
     tag: Jan to Jul 2025
     text: Force sensors, embedded C++ and ESP32 telemetry for real-time plantar load monitoring in partial-weight-bearing rehab. ±3% accuracy.
+    stat: ±3%
+    statLabel: of a reference scale, n = 20
     page:
       title: Partial Weight Bearing Insole
       crumb: Partial Weight Bearing Insole
@@ -500,6 +506,8 @@ research:
     role: Undergraduate Research Assistant
     dates: May 2025 to present
     text: Process EMG from CAREN perturbation trials in MATLAB to time a balance-assisting hip exoskeleton. EMG acquisition protocols behind 50+ human-subject studies.
+    stat: +119%
+    statLabel: rectus femoris response, 15 cm vs 5 cm
     page:
       title: PoWeR Lab
       crumb: PoWeR Lab
@@ -537,6 +545,8 @@ research:
     role: Undergraduate Research Assistant
     dates: Dec 2024 to May 2025
     text: Built 40+ test cases and Brian2 simulation environments for closed-loop electrophysiology, modeling neural dynamics under raster-scanned calcium imaging.
+    stat: 40+
+    statLabel: test cases for closed-loop electrophysiology
     sources: [Resume (Sept 2026)]
     open:
       - PI name? One-sentence research question in plain words?

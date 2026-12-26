@@ -1,0 +1,9 @@
+---
+// Prototype: the homepage as a test station (Dec 26, 2026). Not linked from the site, not indexed.
+// Same content as the homepage (components/Home.astro), run as a test sequence. See docs/interactives.md.
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/Home.astro';
+import '../../styles/station.css';
+---
+<Base title="Test station prototype" noindex><Home station /></Base>
+<script>import '../../scripts/station.js';</script>

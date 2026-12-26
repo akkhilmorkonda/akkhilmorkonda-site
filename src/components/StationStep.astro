@@ -1,0 +1,6 @@
+---
+// Step header for the test station prototype (/lab/station): "Step 04 of 07" and its live status.
+interface Props { s: { id: string; n: string; of: string; meas: string } }
+const { s } = Astro.props;
+---
+<div class="st-k"><span>Step {s.n} of {s.of}</span><span class="st-kr"><span class="ms">{s.meas}</span><span class="stt" data-stt={s.id} data-s="queued">Queued</span></span></div>

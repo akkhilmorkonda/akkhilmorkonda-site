@@ -31,12 +31,13 @@ const schema = z.object({
   about: str,
   education: z.object({ school: str, degree: str, minor: str, dates: str, gpa: str, ta: z.object({ course: str, dates: str, text: str }) }),
   logos: z.array(z.object({ name: str, src: str, ratio: str, h: z.number() })),
+  // `stat` and `statLabel` are each entry's headline measurement (shown by the test station prototype, /lab/station)
   // an incoming role has no slug, page or summary yet: its row shows without a link
   experience: z.array(z.object({ slug: str.optional(), company: str, role: str, dates: str, summary: str.optional(), stat: z.union([str, z.number()]).transform(String).optional(), statLabel: str.optional(), page: page.optional(), ...notes })
     .refine(e => !e.slug || e.page, e => ({ message: `experience "${e.company}" has a slug but no page:` }))),
-  projects: z.array(z.object({ name: str, slug: str.optional(), status: z.enum(['live', 'in-progress', 'hidden']), feature: z.boolean().optional(), tag: z.string(), text: str, link: z.string().url().optional(), page: page.optional(), ...notes })
+  projects: z.array(z.object({ name: str, slug: str.optional(), status: z.enum(['live', 'in-progress', 'hidden']), feature: z.boolean().optional(), tag: z.string(), text: str, stat: z.union([str, z.number()]).transform(String).optional(), statLabel: str.optional(), link: z.string().url().optional(), page: page.optional(), ...notes })
     .refine(p => !p.slug || p.page, p => ({ message: `project "${p.name}" has a slug but no page:` }))),
-  research: z.array(z.object({ slug: str.optional(), lab: str, role: str, dates: str, text: str, link: z.string().url().optional(), page: page.optional(), ...notes })
+  research: z.array(z.object({ slug: str.optional(), lab: str, role: str, dates: str, text: str, stat: z.union([str, z.number()]).transform(String).optional(), statLabel: str.optional(), link: z.string().url().optional(), page: page.optional(), ...notes })
     .refine(r => !r.slug || r.page, r => ({ message: `research "${r.lab}" has a slug but no page:` }))),
   open: z.array(str).optional(),
 });

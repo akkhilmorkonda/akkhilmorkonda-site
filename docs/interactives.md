@@ -163,3 +163,18 @@ Akkhil asked how to make the DUT (`makePod()` in `whoop-common.js`) look realist
   - Dev hook: `__mq.at(seconds)`.
 - **Figures:** crops of the poster at 300 dpi: `mapquest-hardware.webp` and the two verification plots, on light tiles. The non-pulsatile group was simulated by smoothing raw data, which the caption says.
 - **Interviews and quotes:** the interview counts and two quotes come from the poster. The patient quote is shown without the patient's name.
+
+## Prototypes (`/lab/*`, Dec 26, 2026; on `design-pass` for Akkhil to review, not linked from the site, `noindex`, out of the sitemap)
+- **Test station homepage** (`/lab/station`): the homepage as a test sequence. `components/Home.astro` holds the homepage body; `pages/index.astro` renders it as shipped and `/lab/station` renders it with `station`, so both share content and the real homepage's markup is unchanged.
+  - Seven steps (Boot, About, Education, Experience, Projects, Research, Report). A step shows Running while its section is the one on screen and turns Pass after 0.8 s there (`station.js`); a section flicked past stays Queued, so the report only passes what the visitor saw.
+  - Sequence panel beside the hero headline; once it scrolls away the same steps dock as a bar at the bottom (always the bar under 1000px). "Run sequence" tours the page; any scroll, key or tap stops it. With reduced motion the tour jumps instead of gliding.
+  - Each entry shows its headline measurement: `stat` and `statLabel` in `portfolio.yaml`, now on projects and research too. All are numbers already on the site (within 5 mmHg, ±0.5°C, ±3%, +119%, 40+). Experience rows show their stat again here; the real homepage still hides it.
+  - The Test report lists every entry with its measurement. Eight Sleep reads Queued. Styles: `styles/station.css`, all under `#station`.
+  - To ship it: pass `station` in `pages/index.astro`, import `station.css` and `station.js` there, and delete `/lab/station`.
+- **Camera pulse** (`/lab/pulse`, `pulse.js`): heart rate from a fingertip over the phone camera (PPG).
+  - Chain: mean red level per frame (green when red saturates), linear resample to 30 Hz, Butterworth band-pass 0.7 to 3.5 Hz, beat period from autocorrelation, peaks at least 0.65 of a period apart with parabolic refinement, rate from the median interval. "Locked" needs four consistent intervals and autocorrelation of 0.45 or more.
+  - A fingertip is detected when the frame is red all over; lifting it clears the reading. The flash turns on where the browser allows (Chrome on Android). The camera stops when the tab is hidden. Frames never leave the page.
+  - "Use a sample signal" runs a synthetic trace through the same chain, captioned illustrative, for screens with no camera.
+  - Checked with a synthetic camera stream at 75 bpm (reads 75). Not yet checked on a real phone: needs HTTPS, so use the Vercel preview of `design-pass`.
+  - `vercel.json` allows the camera on `/lab/pulse` only (`Permissions-Policy`); every other page still blocks it.
+

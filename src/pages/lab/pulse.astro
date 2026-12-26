@@ -1,0 +1,122 @@
+---
+// Prototype: pulse from a phone camera (Dec 26, 2026). Not indexed; linked only from /lab/station.
+// Logic and signal chain: scripts/pulse.js. See docs/interactives.md.
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Camera pulse demo" crumb="Camera pulse" section="Projects" noindex description="Measure your pulse with a phone camera: photoplethysmography running in the browser.">
+<div class="wrap" id="pulse">
+  <a class="back" href="/lab/station">Back to the test station</a>
+  <header class="p-hero">
+    <h1>Measure your pulse with a camera.</h1>
+    <p class="role">Live demo, photoplethysmography (PPG) in the browser</p>
+    <p class="lead">Cover your phone's back camera with a fingertip. Every heartbeat pushes blood into the finger, the blood absorbs light, and the picture dims by a fraction of a percent. That flicker is your pulse.</p>
+  </header>
+
+  <section class="p-box" aria-label="Pulse meter">
+    <div class="p-trace">
+      <canvas id="pTrace" role="img" aria-label="Live trace of the light level through the fingertip over the last eight seconds, with a mark at each detected heartbeat"></canvas>
+      <p class="note" data-cap>No signal yet.</p>
+    </div>
+    <div class="p-side">
+      <div class="p-read">
+        <span class="k">Heart rate</span>
+        <div class="p-bpm"><b class="num" data-bpm>--</b><span>bpm</span><i data-beat aria-hidden="true"></i></div>
+      </div>
+      <dl class="p-kv">
+        <div><dt>Beat interval</dt><dd class="num" data-ibi>--</dd></div>
+        <div><dt>Signal quality</dt><dd class="num" data-q>--</dd></div>
+      </dl>
+      <div class="p-status" role="status" data-status data-s="idle"><b>Ready</b></div>
+      <p class="p-hint" data-hint>Start the camera, then cover the lens with a fingertip.</p>
+      <div class="p-view"><video id="pVideo" playsinline muted aria-label="Camera preview"></video><span>What the camera sees. With a fingertip on the lens it should be red all over.</span></div>
+      <div class="p-btns"><button class="cta" type="button" data-cam>Start camera</button><button class="btn-g" type="button" data-sim>Use a sample signal</button></div>
+    </div>
+  </section>
+  <p class="p-fine">The video is processed on your device. Nothing is recorded or sent. This is a demo, not a medical device.</p>
+
+  <section class="p-how">
+    <h2>How it works</h2>
+    <ol>
+      <li><span>01</span><h3>Light in</h3><p>Room light or the phone's flash passes through the fingertip. Blood absorbs part of it.</p></li>
+      <li><span>02</span><h3>Sample</h3><p>The page averages the red level of each frame and resamples it to 30 readings a second.</p></li>
+      <li><span>03</span><h3>Filter</h3><p>A band-pass from 0.7 to 3.5 Hz (42 to 210 bpm) removes slow drift and frame noise.</p></li>
+      <li><span>04</span><h3>Count</h3><p>Autocorrelation finds the beat period, peak detection marks each beat, and the median interval gives the rate.</p></li>
+    </ol>
+  </section>
+
+  <section class="p-rel">
+    <h2>The same principle, at work</h2>
+    <div class="p-links">
+      <a href="/experience/whoop"><span class="tag">WHOOP</span><b>Optical characterization fixture</b><p>An automated fixture that maps the output of a wearable's sensor LEDs in 3D.</p><span class="more-l" aria-hidden="true">See the project</span></a>
+      <a href="/projects/lvad-bp-monitor"><span class="tag">BME senior design</span><b>Non-pulsatile BP Monitor</b><p>PPG photodiodes in two sensor bands read red and infrared light to find blood pressure without a pulse.</p><span class="more-l" aria-hidden="true">See the project</span></a>
+    </div>
+  </section>
+</div>
+</Base>
+<script>import '../../scripts/pulse.js';</script>
+<style>
+  .p-hero{padding:8px 0 24px;max-width:900px}
+  .p-hero h1{font-size:clamp(26px,3.2vw,44px)}
+  .p-hero .role{margin-top:14px;font:500 14px var(--fm);color:var(--mu)}
+  .p-hero .lead{margin-top:12px;font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:var(--fg2);max-width:58ch}
+  .p-box{display:grid;grid-template-columns:1.5fr 1fr;border:1px solid var(--ln)}
+  .p-trace{padding:20px;display:flex;flex-direction:column;min-width:0}
+  .p-trace canvas{display:block;width:100%;height:100%;min-height:300px;flex:1}
+  .note{margin-top:12px;font:12px/1.5 var(--fm);color:var(--mu)}
+  .p-side{border-left:1px solid var(--ln);padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+  .k,.p-kv dt{font:12px var(--fm);color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+  .p-bpm{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+  .p-bpm b{font:700 clamp(52px,5vw,72px)/1 var(--fd);min-width:2.4ch}
+  .p-bpm span{font:14px var(--fm);color:var(--mu)}
+  .p-bpm i{width:12px;height:12px;margin-left:auto;align-self:center;box-shadow:inset 0 0 0 1px var(--ln)}
+  @keyframes p-beat{from{background:var(--ac)}to{background:transparent}}
+  .p-bpm i:global(.on){animation:p-beat .45s linear both}
+  .p-kv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln);border:1px solid var(--ln)}
+  .p-kv div{background:var(--bg);padding:14px}
+  .p-kv dd{margin-top:8px;font:600 18px var(--fb)}
+  .p-status{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--ln);color:var(--mu)}
+  .p-status b{font:700 14px var(--fd);letter-spacing:.03em;text-transform:uppercase}
+  .p-status[data-s=open],.p-status[data-s=measuring],.p-status[data-s=asking]{border-color:var(--fg);color:var(--fg)}
+  .p-status[data-s=locked]{border-color:var(--ac);color:var(--ac)}
+  .p-status[data-s=blocked]{border-color:#ff5a5a;color:#ff5a5a}
+  .p-hint{font-size:15px;line-height:1.5;color:var(--fg2);min-height:3em}
+  .p-trace canvas{min-height:260px}
+  .p-view{display:none;grid-template-columns:56px 1fr;gap:14px;align-items:center;font:12px/1.5 var(--fm);color:var(--mu)}
+  :global(.live) .p-view{display:grid}
+  .p-view video{width:56px;height:56px;object-fit:cover;background:var(--sf);border:1px solid var(--ln)}
+  .p-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto}
+  .btn-g{min-height:44px;padding:0 16px;background:none;border:1px solid var(--ln);color:var(--fg);font:600 14px var(--fb);cursor:pointer}
+  .btn-g:hover{border-color:var(--ac)}
+  .btn-g:global(.on){background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .cta:disabled{opacity:.4;cursor:not-allowed}
+  .p-fine{margin-top:14px;font:12px/1.5 var(--fm);color:var(--mu)}
+  section{padding-top:96px}
+  section.p-box{padding-top:0}
+  h2{font-size:clamp(24px,3vw,40px);margin-bottom:32px}
+  .p-how ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln)}
+  .p-how li{background:var(--bg);padding:24px}
+  .p-how li span{font:12px var(--fm);color:var(--ac)}
+  .p-how h3{margin-top:28px;font:700 18px var(--fd);text-transform:uppercase}
+  .p-how p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--fg2)}
+  .p-rel{padding-bottom:110px}
+  .p-links{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln);border:1px solid var(--ln)}
+  .p-links a{background:var(--bg);padding:28px;display:flex;flex-direction:column;transition:background .25s}
+  .p-links a:hover{background:var(--sf)}
+  .p-links .tag{font:12px var(--fm);color:var(--mu)}
+  .p-links b{margin-top:36px;font:700 20px/1.15 var(--fd);text-transform:uppercase}
+  .p-links p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--fg2)}
+  .more-l{margin-top:14px;font:12px var(--fm);color:var(--ac)}
+  .p-links a:hover .more-l{text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:900px){
+    .p-box{grid-template-columns:1fr}
+    /* phones: controls and the reading first, the trace under them, so everything fits one screen */
+    .p-side{order:-1;border-left:0;border-bottom:1px solid var(--ln);padding:16px}
+    .p-btns{order:-3;margin-top:0}.p-status{order:-2}.p-hint{order:-1;min-height:0}.p-kv{order:2}
+    .p-trace{padding:16px}
+    .p-trace canvas{min-height:200px}
+    .p-how ol{grid-template-columns:1fr 1fr}
+    .p-links{grid-template-columns:1fr}
+    .p-btns .cta,.p-btns .btn-g{flex:1}
+  }
+  @media (max-width:520px){.p-how ol{grid-template-columns:1fr}}
+</style>
