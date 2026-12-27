@@ -7,3 +7,6 @@ preview/
 
 # Akkhil's master resume: local only, never published (repo is public)
 resume/
+
+# the PDF portfolio is generated (node tools/make-portfolio-pdf.mjs); only its script and figures are kept
+tools/portfolio-pdf/*.pdf

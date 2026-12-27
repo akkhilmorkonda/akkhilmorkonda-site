@@ -319,6 +319,7 @@ projects:
       - "Page figures are crops of the poster (hardware, verification plots); the reading interactive replays the poster's pressure and blood volume trace, digitized. The patient testimonial is shown without the patient's name."
     open:
       - Akkhil's own role on the team, and the start date.
+      - "Is the Emory IRB study approved and running, or still pending (his Dec 2026 notes say pending)? Is closed-loop deflation, wireless and rechargeable built, or the proposed design? The PDF portfolio uses the cautious wording until confirmed."
 
   - name: MediScan
     slug: mediscan

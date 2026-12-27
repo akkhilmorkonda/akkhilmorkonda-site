@@ -178,3 +178,11 @@ Akkhil asked how to make the DUT (`makePod()` in `whoop-common.js`) look realist
   - Checked with a synthetic camera stream at 75 bpm (reads 75). Not yet checked on a real phone: needs HTTPS, so use the Vercel preview of `design-pass`.
   - `vercel.json` allows the camera on `/lab/pulse` only (`Permissions-Policy`); every other page still blocks it.
 
+## PDF portfolio (`tools/make-portfolio-pdf.mjs`, Dec 26, 2026)
+A formal engineering portfolio as a PDF, kept beside the site: landscape US Letter, light, 13 pages (cover, profile with contents and skills, then one project per page). Run `node tools/make-portfolio-pdf.mjs [out.pdf]`; it prints with Chrome.
+- **Content:** every page reads its Problem (the site's Why), Solution (What), Approach (How), Tools and Results from `portfolio.yaml`, so the PDF follows the site. Page-only choices live in `PAGES` in the script: the three numbers that lead each page, captions, the profile summary and the skills list (drawn from the entries' stacks).
+- **Order:** WHOOP capacitor screen, optical fixture, ATE, additional WHOOP projects, Avanos pump investigation (fixture and analytics on one page), Avanos robot, BP monitor, MediScan, GT wrist, PWB insole, PoWeR Lab (with the SIP Lab as a note).
+- **Figures:** `public/images` plus stills of the site's interactives in `tools/portfolio-pdf/figs/` (testbed model, capacitor spectrum, test DAG, pump traces, EMG chart), each captioned as an illustrative model, never as company data. No rig photo.
+- **BP monitor wording differs from the site on purpose:** it says the IRB study is the next milestone and leaves out closed-loop deflation, wireless and rechargeable, because Akkhil's December notes describe approval as pending and the built prototype as manual inflation. Open: confirm both, then make the site and the PDF agree.
+- The PDF itself is not committed (`.gitignore`) and not linked from the site.
+
