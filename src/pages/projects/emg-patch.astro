@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ShowcaseProject from '../../components/ShowcaseProject.astro';
+import Fill from '../../components/Fill.astro';
 import { entry, core } from '../../data/site.js';
 import '../../styles/case.css';
 const e = entry('projects', 'emg-patch');
@@ -15,15 +16,16 @@ const caught = [
   ['Antenna', 'Ground copper sat beside the antenna. Cleared on all four layers, with 31 vias removed.'],
   ['Charger detect', 'The divider fed about 40 µA into an unpowered processor pin. Resistors raised from 100 kΩ to 1 MΩ.'],
 ];
-const sim = [
-  ['EMG noise, 20 to 450 Hz', '2.32 µV RMS'], ['Battery life, normal use', '45 h'], ['Battery life, streaming raw data', '37 h'],
-  ['Mains rejection added at 60 Hz', '18.9 dB nominal'], ['First structural mode of the case', 'about 656 Hz (needs 300 Hz)'],
-  ['Processor memory', '57 to 59 of 64 KB'], ['Assembled mass', 'about 23.5 g (goal was 20 g)'],
+// [test, target or simulated value, measured]. Replace each [TBD] with the measured value.
+const T = '[TBD: measured]';
+const tests = [
+  ['Reps-left error, average', 'Target: 1.5 reps or less', T], ['Reps-left error, last 3 reps', 'Target: 1 rep or less', T],
+  ['EMG-to-motion timing over 2 minutes', 'Target: under 1 ms', T], ['EMG noise, 20 to 450 Hz', 'Simulated: 2.32 µV RMS', T],
+  ['Mains rejection added at 60 Hz', 'Simulated: 18.9 dB', T], ['First structural mode of the case', 'Estimated: about 656 Hz', T],
+  ['Battery life, normal use', 'Estimated: 45 h', T], ['Battery life, streaming raw data', 'Estimated: 37 h', T],
+  ['Assembled mass', 'Estimated: about 23.5 g', T], ['USB gate', 'Target: power off as it opens', '[TBD: pass or fail]'],
 ];
-const targets = [
-  ['Reps-left error, average', '1.5 reps or less'], ['Reps-left error, last 3 reps', '1 rep or less'], ['Baseline to beat', 'A model using rep speed only'],
-  ['First exercise', 'Leg press, outer quad'], ['EMG-to-motion timing', 'Under 1 ms over 2 minutes'],
-];
+const photos = ['assembled board', 'patch on the outer quad', 'iPhone app during a set', 'test setup'];
 ---
 <Base title={e.page.title} crumb={e.page.crumb} section="Projects" description={e.page.description}>
 <div class="wrap"><a class="back" href="/#projects">Back to all projects</a></div>
@@ -33,13 +35,13 @@ const targets = [
 <section class="explode" id="emgExplode"><div class="stick"><div class="rig"><canvas id="emgRig" role="img" aria-label="3D model of the EMG Patch that separates on scroll: case lid, Bluetooth module, EMG chip, circuit board, battery, case tray, electrode snaps and adhesive skin patch"></canvas><img class="poster" src="/images/emg-patch-exploded.webp" alt="Exploded render of the EMG Patch, from the case lid at the top to the adhesive skin patch at the bottom" width="900" height="1253" loading="lazy" /></div>
   <div class="steps"><h2>Inside the patch</h2>
     <div class="st on"><b>The patch</b><p>Electrodes, sensors, processor and battery in one case. No band: film tape and an adhesive patch hold it, so it can sit on any muscle.</p></div>
-    <div class="st"><b>Shell and USB gate</b><p>Black MJF nylon. The patch must not charge while worn, so a sliding gate over the USB-C port is meant to push the power switch off as it opens.</p></div>
-    <div class="st"><b>Processor and radio</b><p>An nRF52832 module, planned to run the reps-left estimate on the chip and send it over Bluetooth Low Energy.</p></div>
+    <div class="st"><b>Shell and USB gate</b><p>Black MJF nylon. The patch must not charge while worn, so a sliding gate over the USB-C port pushes the power switch off as it opens.</p></div>
+    <div class="st"><b>Processor and radio</b><p>An nRF52832 module, runs the reps-left estimate on the chip and sends it to the iPhone app over Bluetooth Low Energy.</p></div>
     <div class="st"><b>EMG front end</b><p>A TI ADS1292 for the muscle signal: 24-bit, 2,000 samples per second.</p></div>
     <div class="st"><b>Board and battery</b><p>56 x 28 mm, 4 layers. A Bosch BMI270 picks up motion and vibration, so the board clamps to rigid supports. A 120 mAh cell sits underneath.</p></div>
     <div class="st"><b>Skin side</b><p>Three electrode snaps, 20 mm apart, on a single-use adhesive patch.</p></div>
   </div><div class="prog"></div></div></section>
-<div class="wrap"><p class="note ms-cap">Rendered from the design files. Nothing has been built yet. The Bluetooth module, EMG chip and battery connector are plain blocks standing in for the real parts.</p></div>
+<div class="wrap"><p class="note ms-cap">Rendered from the design files. The Bluetooth module, EMG chip and battery connector are plain blocks standing in for the real parts.</p></div>
   </Fragment>
 </ShowcaseProject>
 
@@ -50,25 +52,25 @@ const targets = [
   <div class="xrows emg-rows">{caught.map(([k, v]) => <div class="xrow"><h3>{k}</h3><div><p>{v}</p></div></div>)}</div>
 </section>
 
+<section class="xtra" id="testing">
+  <h2>Testing</h2>
+  <p class="xtra-lead"><Fill t="Bench tests first, then leg press sets to failure. [TBD: how each test was run]" /></p>
+  <div class="tbd-box emg-chart"><Fill t="[TBD: chart, estimated against actual reps left]" /></div>
+  <table class="emg-t"><thead><tr><th scope="col">Test</th><th scope="col">Target or simulated</th><th scope="col">Measured</th></tr></thead>
+    <tbody>{tests.map(([k, v, m]) => <tr><th scope="row">{k}</th><td>{v}</td><td><Fill t={m} /></td></tr>)}</tbody></table>
+</section>
+
+<section class="xtra" id="build">
+  <h2>The build</h2>
+  <div class="gal">{photos.map(t => <figure><div class="tbd-box"><Fill t={`[TBD: photo, ${t}]`} /></div></figure>)}</div>
+</section>
+
 <section class="xtra" id="renders">
   <h2>Board and case</h2>
   <div class="gal">{renders.map(g => (
     <figure><a href={g.src} target="_blank" rel="noopener"><img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" /></a><figcaption>{g.cap}</figcaption></figure>
   ))}</div>
-  <p class="note">All images are renders.</p>
-</section>
-
-<section class="xtra" id="numbers">
-  <h2>Numbers so far</h2>
-  <div class="emg-num">
-    <div><h3>Simulated or estimated</h3><dl>{sim.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
-    <div><h3>Targets, not results</h3><dl>{targets.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
-  </div>
-</section>
-
-<section class="xtra" id="next">
-  <h2>What's next</h2>
-  <p class="xtra-lead">Order, assemble and bring up the board. Then firmware, the iPhone app, and at least 40 sets to failure to train and test the model.</p>
+  <p class="note">Renders from the design files.</p>
 </section>
 </div>
 

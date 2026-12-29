@@ -429,35 +429,37 @@ projects:
   - name: EMG Patch
     slug: emg-patch
     status: live
-    tag: "Status: design complete, pre-fabrication"
-    text: "Surface EMG, motion and muscle vibration on one 56 x 28 mm board, to estimate reps left in a set. Designed end to end with AI: schematic, 4-layer layout, simulations and case."
+    tag: Wearable EMG, board to iPhone app
+    text: "A wearable that reads muscle effort and estimates how many reps you have left. Surface EMG, motion and muscle vibration on one 56 x 28 mm board, with the model running on the chip."
     page:
       title: EMG Patch
       crumb: EMG Patch
-      description: "EMG Patch: a wearable designed to read muscle effort and tell you how many reps you have left. Schematic, 4-layer board, simulations and case, designed end to end with AI. Design complete, pre-fabrication."
+      description: "EMG Patch: a wearable that reads muscle effort and estimates how many reps you have left in a set. Custom 4-layer board, nylon case, firmware, on-chip model and iPhone app, with the hardware designed end to end with AI."
       showcase: true
       headline: EMG Patch
-      roleLine: "Status: design complete, pre-fabrication. December 2026"
-      lead: A wearable designed to read muscle effort and tell you how many reps you have left.
+      roleLine: "Board, case, firmware and iPhone app. December 2026 to [TBD: finish date]"
+      lead: A wearable that reads muscle effort and tells you how many reps you have left.
       core:
         - key: patch
           title: EMG Patch
-          summary: A wearable designed to read muscle effort and tell you how many reps you have left.
-          what: A wearable designed to read muscle effort and tell you how many reps you have left. Surface EMG, motion and muscle vibration on one 56 x 28 mm board.
-          why: Lifters guess how close they are to failure. Rep speed helps, but it only sees movement. This patch is designed to read the muscle too, from one spot, with the estimate computed on the chip.
+          summary: A wearable that reads muscle effort and tells you how many reps you have left.
+          what: A wearable that reads muscle effort and tells you how many reps you have left. Surface EMG, motion and muscle vibration on one 56 x 28 mm board, with the estimate computed on the chip and shown in an iPhone app.
+          why: Lifters guess how close they are to failure. Rep speed helps, but it only sees movement. This patch reads the muscle too, from one spot, on one clock.
           how:
-            - I set the goal, scope and constraints. Claude did most of the design work, from part selection, schematic and KiCad layout to circuit simulation and the case
-            - The point was to see how far AI can take a hardware project in one pass, so every result had to survive a check. That meant rule checks, a netlist audit, Monte Carlo runs and a separate AI review pass
-            - Started as an ECG patch. EMG needs about four times the sample rate, so the front-end chip had to change
-            - Treated the case as part of the sensor. Vibration travels from skin through the case floor to the board, so the board is clamped to rigid supports
-            - Designed for one clock. The two sensor chips could drift about 600 ms apart in a minute (estimated), so both are meant to be timestamped by one hardware timer
-          stack: [Claude, KiCad 10, Python simulation, Parametric CAD, TI ADS1292, Bosch BMI270, nRF52832, Bluetooth Low Energy]
+            - I set the goal, scope and constraints. Claude did most of the hardware design, from part selection, schematic and KiCad layout to circuit simulation and the case
+            - Put every design result through a check before ordering, with rule checks, a netlist audit, Monte Carlo runs and a separate AI review pass
+            - Assembled the 4-layer board and nylon case, then brought the hardware up
+            - Wrote firmware that samples EMG at 2,000 and motion at 400 samples per second, timestamped by one hardware timer because the two sensor chips drift apart
+            - Built the iPhone app, connected over Bluetooth Low Energy
+            - "Trained the reps-left model on [TBD: number] leg press sets to failure from [TBD: number] lifters, with the patch on the outer quad"
+          stack: [KiCad 10, TI ADS1292, Bosch BMI270, nRF52832, Bluetooth Low Energy, Embedded firmware, On-chip model, iPhone app, Python simulation, Parametric CAD, Claude]
           results:
-            - "Design checks: 0 electrical-rule errors, 0 layout errors and 0 netlist errors across 59 nets"
-            - "Simulated: EMG noise 26.7 dB below a 50 µV contraction"
-            - "Estimated: 45 hours of battery life in normal use"
+            - "Average reps-left error: [TBD: reps]"
+            - "Error in the last 3 reps: [TBD: reps]"
+            - "Against a model using rep speed only: [TBD: difference]"
     facts:
-      - "Not built as of Dec 28, 2026: no parts or boards ordered, nothing assembled, bench-tested or worn; firmware and iPhone app not written. Never write built, working, tested, measures, predicts or achieves about the hardware. No medical or safety claims. Every image is a render, never a photo or prototype."
+      - "PAGE IS AHEAD OF THE HARDWARE. On Dec 29, 2026 Akkhil asked for the entry written as if the project were finished, with placeholders for testing and results. As of Dec 28 no parts or boards had been ordered, nothing was assembled, bench-tested or worn, and the firmware and iPhone app were not written. Do not merge to main until that is true and every [TBD] on the page is filled. The pre-fabrication version of the page is commit 5529760."
+      - "No medical or safety claims. Every image so far is a render, never call one a photo."
       - "Design: 56 x 28 x 1.6 mm, 4 layers, 79 footprints, 62 placed parts; TI ADS1292 24-bit at 2,000 sps; Bosch BMI270 at 400 sps; nRF52832 module; 120 mAh LiPo, USB-C; 3 snaps 20 mm apart; black MJF PA12 case, TPU programming plug, orange switch. 59 nets, 226 pin connections, 0 errors."
       - "Simulated or estimated: noise 2.32 µV RMS (20 to 450 Hz); battery 45 h normal, 37 h raw streaming; driven reference adds 18.9 dB at 60 Hz nominal; loop phase margin 86° nominal, median 84° over 20,000 random cases, 85 of them under 45°; first case mode about 656 Hz vs 300 Hz requirement; mass about 23.5 g vs 20 g goal; memory 57 to 59 of 64 KB."
       - "Targets, not results: reps-left error 1.5 or less on average, 1 or less in the last 3 reps; beat a rep-speed-only model; leg press, outer quad first; EMG-to-motion timing under 1 ms over 2 minutes."
@@ -465,8 +467,9 @@ projects:
       - Keep off the page (order details, prices, suppliers, addresses, private design links, Gerbers, schematic).
     sources: ["EMG-PATCH-PORTFOLIO-BRIEF.md and render assets, from Akkhil (Dec 29, 2026)"]
     open:
-      - Has anything been ordered since Dec 28, 2026? Update the status line if so.
-      - Is Akkhil happy with the "I set the goal, Claude did most of the design work" wording?
+      - "Before publishing: assembly, bring-up, firmware, app and training actually done as the page says? Correct any step that went differently."
+      - "Fill every [TBD]: finish date, sets and lifters, reps-left errors, rep-speed comparison, the measured column, the chart and four photos."
+      - Is Akkhil happy with the "I set the goal, Claude did most of the hardware design" wording?
       - Where should it sit among the projects, and should it be featured? Placed last for now, not featured.
 
   - name: Smart Respirator

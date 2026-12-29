@@ -1,4 +1,5 @@
 ---
+import Fill from './Fill.astro';
 // One core project on a showcase page: What, Why, How (bullets, stack, then the
 // interactive passed in the "demo" slot), Results. Text sits in .wrap; the demo slot
 // may be full-bleed (e.g. the sticky testbed explode). On a single-project page with no ShowcaseHero,
@@ -11,18 +12,18 @@ const L = role ? 'h2' : 'h3';
 ---
 <section class={`sp${role ? ' sp-top' : ''}`} id={c.key}>
   <div class="wrap">
-    <header class="sp-head">{role ? <><h1>{words.map((w, i) => <>{w.includes('-') ? <span class="nw">{w}</span> : w}{i < words.length - 1 ? ' ' : ''}</>)}</h1><div class="role">{role}</div></> : <h2>{c.title}</h2>}</header>
+    <header class="sp-head">{role ? <><h1>{words.map((w, i) => <>{w.includes('-') ? <span class="nw">{w}</span> : w}{i < words.length - 1 ? ' ' : ''}</>)}</h1><div class="role"><Fill t={role} /></div></> : <h2>{c.title}</h2>}</header>
     <div class="sp-qs">
-      <div class="sp-q"><L class="q">What</L><p>{c.what}</p></div>
+      <div class="sp-q"><L class="q">What</L><p><Fill t={c.what} /></p></div>
       <div class="sp-q"><L class="q">Why</L><p>{c.why}</p></div>
     </div>
     <div class="sp-how"><L class="q">How</L>
-      <ul class="pts">{c.how.map(h => <li>{h}</li>)}</ul>
+      <ul class="pts">{c.how.map(h => <li><Fill t={h} /></li>)}</ul>
       {c.stack && <ul class="stack" aria-label="Tech stack">{c.stack.map(t => <li>{t}</li>)}</ul>}
     </div>
   </div>
   <slot name="demo" />
   <div class="wrap">
-    <div class="sp-res"><L class="q">Results</L><ul>{c.results.map(r => <li>{r}</li>)}</ul></div>
+    <div class="sp-res"><L class="q">Results</L><ul>{c.results.map(r => <li><Fill t={r} /></li>)}</ul></div>
   </div>
 </section>

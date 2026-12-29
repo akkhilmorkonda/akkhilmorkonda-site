@@ -168,4 +168,4 @@ Akkhil asked how to make the DUT (`makePod()` in `whoop-common.js`) look realist
 - Model: `public/models/emg-patch.glb`, 17 named parts, from Akkhil's design folder, compressed by `tools/compress-glb.mjs` (2.6 MB to 607 KB). Metres, Y up, skin side down. Each part's exploded offset is in `userData.explode`; it is added to the home position, never written over it.
 - Six steps. The lid, foam pads, plug and light pipes slide up out of frame for the two chip steps, or the lid hides the EMG chip. The last step looks up at the three snaps. Each step has a fixed camera angle with a small sway.
 - Still render (`.poster`) shows until the first frame, and replaces the 3D view with reduced motion or when 3D cannot start.
-- Everything shown is a render of a design that has not been built. Say so in captions. Dev hook: `__emg.shot(progress)`.
+- Every image is a render; say so in captions. Dev hook: `__emg.shot(progress)`.

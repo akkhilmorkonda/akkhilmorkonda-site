@@ -1,0 +1,5 @@
+---
+// Text with any "[TBD: ...]" placeholder shown as a dashed tag, so nothing unfilled can pass for a result.
+const parts = String(Astro.props.t).split(/(\[TBD[^\]]*\])/);
+---
+{parts.map(p => p.startsWith('[TBD') ? <mark class="tbd">{p.slice(1, -1)}</mark> : p)}
