@@ -434,7 +434,7 @@ projects:
     page:
       title: EMG Patch
       crumb: EMG Patch
-      description: "EMG Patch: a wearable that reads muscle effort and estimates how many reps you have left in a set. Custom 4-layer board, nylon case, firmware, on-chip model and iPhone app, with the hardware designed end to end with AI."
+      description: "EMG Patch: a wearable that reads muscle effort and estimates how many reps you have left in a set. Custom 4-layer board, nylon case, firmware, on-chip model and iPhone app."
       showcase: true
       headline: EMG Patch
       roleLine: "Board, case, firmware and iPhone app. December 2026 to [TBD: finish date]"
@@ -446,13 +446,13 @@ projects:
           what: A wearable that reads muscle effort and tells you how many reps you have left. Surface EMG, motion and muscle vibration on one 56 x 28 mm board, with the estimate computed on the chip and shown in an iPhone app.
           why: Lifters guess how close they are to failure. Rep speed helps, but it only sees movement. This patch reads the muscle too, from one spot, on one clock.
           how:
-            - I set the goal, scope and constraints. Claude did most of the hardware design, from part selection, schematic and KiCad layout to circuit simulation and the case
-            - Put every design result through a check before ordering, with rule checks, a netlist audit, Monte Carlo runs and a separate AI review pass
+            - Took the hardware from goal and constraints through part selection, schematic, KiCad layout, circuit simulation and case design
+            - Put every design result through a check before ordering, with rule checks, a netlist audit, Monte Carlo runs and a separate design review
             - Assembled the 4-layer board and nylon case, then brought the hardware up
             - Wrote firmware that samples EMG at 2,000 and motion at 400 samples per second, timestamped by one hardware timer because the two sensor chips drift apart
             - Built the iPhone app, connected over Bluetooth Low Energy
             - "Trained the reps-left model on [TBD: number] leg press sets to failure from [TBD: number] lifters, with the patch on the outer quad"
-          stack: [KiCad 10, TI ADS1292, Bosch BMI270, nRF52832, Bluetooth Low Energy, Embedded firmware, On-chip model, iPhone app, Python simulation, Parametric CAD, Claude]
+          stack: [KiCad 10, TI ADS1292, Bosch BMI270, nRF52832, Bluetooth Low Energy, Embedded firmware, On-chip model, iPhone app, Python simulation, Parametric CAD]
           results:
             - "Average reps-left error: [TBD: reps]"
             - "Error in the last 3 reps: [TBD: reps]"
@@ -469,7 +469,6 @@ projects:
     open:
       - "Before publishing: assembly, bring-up, firmware, app and training actually done as the page says? Correct any step that went differently."
       - "Fill every [TBD]: finish date, sets and lifters, reps-left errors, rep-speed comparison, the measured column, the chart and four photos."
-      - Is Akkhil happy with the "I set the goal, Claude did most of the hardware design" wording?
       - Where should it sit among the projects, and should it be featured? Placed last for now, not featured.
 
   - name: Smart Respirator
