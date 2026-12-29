@@ -17,10 +17,10 @@ const L = role ? 'h2' : 'h3';
       <div class="sp-q"><L class="q">What</L><p><Fill t={c.what} /></p></div>
       <div class="sp-q"><L class="q">Why</L><p>{c.why}</p></div>
     </div>
-    <div class="sp-how"><L class="q">How</L>
+    {c.how && <div class="sp-how"><L class="q">How</L>
       <ul class="pts">{c.how.map(h => <li><Fill t={h} /></li>)}</ul>
       {c.stack && <ul class="stack" aria-label="Tech stack">{c.stack.map(t => <li>{t}</li>)}</ul>}
-    </div>
+    </div>}
   </div>
   <slot name="demo" />
   <div class="wrap">

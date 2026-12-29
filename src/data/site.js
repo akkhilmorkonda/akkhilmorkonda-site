@@ -18,8 +18,10 @@ const page = z.object({
   image: z.object({ src: str, alt: str, credit: str.optional() }).optional(),
   core: z.array(z.object({
     key: str, title: str, summary: str,
-    what: str, why: str, how: z.array(str).min(1), stack: z.array(str).optional(), results: z.array(str).min(1),
-  })).optional(),
+    what: str, why: str, how: z.array(str).min(1).optional(), stack: z.array(str).optional(), results: z.array(str).min(1),
+    // in place of `how`: the breakdown split into overviews, e.g. hardware then software (Overview.astro)
+    overview: z.array(z.object({ key: str, title: str, lead: str, how: z.array(str).min(1), stack: z.array(str).optional() })).optional(),
+  }).refine(c => c.how || c.overview?.length, c => ({ message: `core project "${c.title}" needs how or overview` }))).optional(),
   // `result` is kept for the record (resume use) but not shown on the page (Akkhil, Sept 27, 2026)
   more: z.array(z.object({ title: str, summary: str, stack: z.array(str).optional(), result: str.optional() })).optional(),
 }).refine(p => p.brief || (p.showcase && p.core?.length), p => ({ message: `page "${p.title}" needs a brief, or showcase: true with core projects` }));

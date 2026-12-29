@@ -1,0 +1,16 @@
+---
+import Fill from './Fill.astro';
+// One half of a project breakdown (e.g. "Hardware overview", then "Software overview"): lead, bullets and
+// stack from `overview` in portfolio.yaml, then the visuals in the slot (which may be full-bleed).
+// Goes in ShowcaseProject's "demo" slot, in place of its How list.
+const { o } = Astro.props;
+---
+<section class="ov" id={o.key}>
+  <div class="wrap">
+    <h2>{o.title}</h2>
+    <p class="xtra-lead">{o.lead}</p>
+    <ul class="pts">{o.how.map(h => <li><Fill t={h} /></li>)}</ul>
+    {o.stack && <ul class="stack" aria-label={`${o.title}, tech stack`}>{o.stack.map(t => <li>{t}</li>)}</ul>}
+  </div>
+  <slot />
+</section>

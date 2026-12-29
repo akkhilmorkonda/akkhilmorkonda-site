@@ -1,15 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ShowcaseProject from '../../components/ShowcaseProject.astro';
+import Overview from '../../components/Overview.astro';
 import Fill from '../../components/Fill.astro';
 import { entry, core } from '../../data/site.js';
 import '../../styles/case.css';
-const e = entry('projects', 'emg-patch');
+const e = entry('projects', 'emg-patch'), c = core(e, 'patch'), [hw, sw] = c.overview;
 const renders = [
-  { src: '/images/emg-patch-board-top.webp', w: 1200, h: 623, alt: 'Render of the top of the EMG Patch board, with a USB-C port, small components and three empty pad areas', cap: 'Board, top. The empty pads take the Bluetooth module, EMG chip and battery connector' },
-  { src: '/images/emg-patch-board-bottom.webp', w: 1200, h: 623, alt: 'Render of the underside of the EMG Patch board: copper traces, no components', cap: 'Board, underside' },
-  { src: '/images/emg-patch-on-skin-patch.webp', w: 1100, h: 697, alt: 'Render of the closed black case on its white adhesive skin patch', cap: 'Case on its single-use skin patch' },
-  { src: '/images/emg-patch-skin-side.webp', w: 980, h: 832, alt: 'Render of the underside of the case with three round metal snap sockets in a line', cap: 'Skin side, three electrode snaps 20 mm apart' },
+  { src: '/images/emg-patch-board-top.webp', w: 1200, h: 623, alt: 'Render of the top of the EMG Patch board, with a USB-C port, small components and three empty pad areas', cap: 'Render: board, top. The empty pads take the Bluetooth module, EMG chip and battery connector' },
+  { src: '/images/emg-patch-board-bottom.webp', w: 1200, h: 623, alt: 'Render of the underside of the EMG Patch board: copper traces, no components', cap: 'Render: board, underside' },
+  { src: '/images/emg-patch-on-skin-patch.webp', w: 1100, h: 697, alt: 'Render of the closed black case on its white adhesive skin patch', cap: 'Render: case on its single-use skin patch' },
+  { src: '/images/emg-patch-skin-side.webp', w: 980, h: 832, alt: 'Render of the underside of the case with three round metal snap sockets in a line', cap: 'Render: skin side, three electrode snaps 20 mm apart' },
 ];
 const caught = [
   ['Reference electrode', 'A 0 Ω link let a chip fault push 60 µA through the reference electrode. Now 100 kΩ, which caps every electrode at 30 µA in the single-fault calculation.'],
@@ -25,52 +26,62 @@ const tests = [
   ['Battery life, normal use', 'Estimated: 45 h', T], ['Battery life, streaming raw data', 'Estimated: 37 h', T],
   ['Assembled mass', 'Estimated: about 23.5 g', T], ['USB gate', 'Target: power off as it opens', '[TBD: pass or fail]'],
 ];
-const photos = ['assembled board', 'patch on the outer quad', 'iPhone app during a set', 'test setup'];
 ---
 <Base title={e.page.title} crumb={e.page.crumb} section="Projects" description={e.page.description}>
 <div class="wrap"><a class="back" href="/#projects">Back to all projects</a></div>
 
-<ShowcaseProject c={core(e, 'patch')} role={e.page.roleLine}>
+<ShowcaseProject c={c} role={e.page.roleLine}>
   <Fragment slot="demo">
+<Overview o={hw}>
 <section class="explode" id="emgExplode"><div class="stick"><div class="rig"><canvas id="emgRig" role="img" aria-label="3D model of the EMG Patch that separates on scroll: case lid, Bluetooth module, EMG chip, circuit board, battery, case tray, electrode snaps and adhesive skin patch"></canvas><img class="poster" src="/images/emg-patch-exploded.webp" alt="Exploded render of the EMG Patch, from the case lid at the top to the adhesive skin patch at the bottom" width="900" height="1253" loading="lazy" /></div>
   <div class="steps"><h2>Inside the patch</h2>
     <div class="st on"><b>The patch</b><p>Electrodes, sensors, processor and battery in one case. No band: film tape and an adhesive patch hold it, so it can sit on any muscle.</p></div>
     <div class="st"><b>Shell and USB gate</b><p>Black MJF nylon. The patch must not charge while worn, so a sliding gate over the USB-C port pushes the power switch off as it opens.</p></div>
-    <div class="st"><b>Processor and radio</b><p>An nRF52832 module, runs the reps-left estimate on the chip and sends it to the iPhone app over Bluetooth Low Energy.</p></div>
+    <div class="st"><b>Processor and radio</b><p>An nRF52832 module runs the reps-left estimate on the chip and sends it to the iPhone app over Bluetooth Low Energy.</p></div>
     <div class="st"><b>EMG front end</b><p>A TI ADS1292 for the muscle signal: 24-bit, 2,000 samples per second.</p></div>
     <div class="st"><b>Board and battery</b><p>56 x 28 mm, 4 layers. A Bosch BMI270 picks up motion and vibration, so the board clamps to rigid supports. A 120 mAh cell sits underneath.</p></div>
     <div class="st"><b>Skin side</b><p>Three electrode snaps, 20 mm apart, on a single-use adhesive patch.</p></div>
   </div><div class="prog"></div></div></section>
 <div class="wrap"><p class="note ms-cap">Rendered from the design files. The Bluetooth module, EMG chip and battery connector are plain blocks standing in for the real parts.</p></div>
+<div class="wrap">
+  <div class="ov-sub"><h3>What the design review caught</h3>
+    <div class="xrows">{caught.map(([k, v]) => <div class="xrow"><h4>{k}</h4><div><p>{v}</p></div></div>)}</div></div>
+  <div class="ov-sub"><h3>Board and case</h3>
+    <div class="gal">
+      {['assembled board', 'patch on the outer quad'].map(t => <figure><div class="tbd-box"><Fill t={`[TBD: photo, ${t}]`} /></div></figure>)}
+      {renders.map(g => (
+        <figure><a href={g.src} target="_blank" rel="noopener"><img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" /></a><figcaption>{g.cap}</figcaption></figure>
+      ))}
+    </div></div>
+</div>
+</Overview>
+
+<Overview o={sw}>
+<div class="wrap">
+  <div class="ov-sub"><h3>From muscle to phone</h3>
+    <div class="sys"><div class="sys-lane mine"><div class="sys-pipe">
+      <div class="sn src2">Sensors<small>EMG 2,000 and motion 400 samples per second</small></div>
+      <div class="sa"><span></span></div>
+      <div class="sn">Firmware<small>one hardware timer for both</small></div>
+      <div class="sa"><span></span></div>
+      <div class="sn">Reps-left model<small>runs on the chip</small></div>
+      <div class="sa"><span>Bluetooth</span></div>
+      <div class="sn">iPhone app<small>shows reps left</small></div>
+    </div></div></div></div>
+  <div class="ov-sub"><h3>The app</h3>
+    <div class="gal">{['during a set', 'after a set'].map(t => <figure><div class="tbd-box"><Fill t={`[TBD: app screen, ${t}]`} /></div></figure>)}</div></div>
+</div>
+</Overview>
   </Fragment>
 </ShowcaseProject>
 
 <div class="wrap">
-<section class="xtra" id="review">
-  <h2>What the review caught</h2>
-  <p class="xtra-lead">Two circuit risks and a layout mistake, all fixed before ordering.</p>
-  <div class="xrows emg-rows">{caught.map(([k, v]) => <div class="xrow"><h3>{k}</h3><div><p>{v}</p></div></div>)}</div>
-</section>
-
 <section class="xtra" id="testing">
   <h2>Testing</h2>
   <p class="xtra-lead"><Fill t="Bench tests first, then leg press sets to failure. [TBD: how each test was run]" /></p>
-  <div class="tbd-box emg-chart"><Fill t="[TBD: chart, estimated against actual reps left]" /></div>
+  <div class="gal"><figure><div class="tbd-box"><Fill t="[TBD: chart, estimated against actual reps left]" /></div></figure><figure><div class="tbd-box"><Fill t="[TBD: photo, test setup]" /></div></figure></div>
   <table class="emg-t"><thead><tr><th scope="col">Test</th><th scope="col">Target or simulated</th><th scope="col">Measured</th></tr></thead>
     <tbody>{tests.map(([k, v, m]) => <tr><th scope="row">{k}</th><td>{v}</td><td><Fill t={m} /></td></tr>)}</tbody></table>
-</section>
-
-<section class="xtra" id="build">
-  <h2>The build</h2>
-  <div class="gal">{photos.map(t => <figure><div class="tbd-box"><Fill t={`[TBD: photo, ${t}]`} /></div></figure>)}</div>
-</section>
-
-<section class="xtra" id="renders">
-  <h2>Board and case</h2>
-  <div class="gal">{renders.map(g => (
-    <figure><a href={g.src} target="_blank" rel="noopener"><img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" /></a><figcaption>{g.cap}</figcaption></figure>
-  ))}</div>
-  <p class="note">Renders from the design files.</p>
 </section>
 </div>
 
