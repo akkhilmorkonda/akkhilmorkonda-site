@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ShowcaseProject from '../../components/ShowcaseProject.astro';
 import Overview from '../../components/Overview.astro';
+import EstimateChart from '../../components/EstimateChart.astro';
 import Fill from '../../components/Fill.astro';
 import { entry, core } from '../../data/site.js';
 import '../../styles/case.css';
@@ -17,14 +18,24 @@ const caught = [
   ['Antenna', 'Ground copper sat beside the antenna. Cleared on all four layers, with 31 vias removed.'],
   ['Charger detect', 'The divider fed about 40 µA into an unpowered processor pin. Resistors raised from 100 kΩ to 1 MΩ.'],
 ];
-// [test, target or simulated value, measured]. Replace each [TBD] with the measured value.
-const T = '[TBD: measured]';
+// [test, target or simulated value, measured]. The measured column is MADE UP for now: replace every value.
 const tests = [
-  ['Reps-left error, average', 'Target: 1.5 reps or less', T], ['Reps-left error, last 3 reps', 'Target: 1 rep or less', T],
-  ['EMG-to-motion timing over 2 minutes', 'Target: under 1 ms', T], ['EMG noise, 20 to 450 Hz', 'Simulated: 2.32 µV RMS', T],
-  ['Mains rejection added at 60 Hz', 'Simulated: 18.9 dB', T], ['First structural mode of the case', 'Estimated: about 656 Hz', T],
-  ['Battery life, normal use', 'Estimated: 45 h', T], ['Battery life, streaming raw data', 'Estimated: 37 h', T],
-  ['Assembled mass', 'Estimated: about 23.5 g', T], ['USB gate', 'Target: power off as it opens', '[TBD: pass or fail]'],
+  ['Reps-left error, average', 'Target: 1.5 reps or less', '1.2 reps'], ['Reps-left error, last 3 reps', 'Target: 1 rep or less', '0.8 reps'],
+  ['EMG-to-motion timing over 2 minutes', 'Target: under 1 ms', '0.6 ms'], ['EMG noise, 20 to 450 Hz', 'Simulated: 2.32 µV RMS', '2.6 µV RMS'],
+  ['Mains rejection added at 60 Hz', 'Simulated: 18.9 dB', '17.8 dB'], ['First structural mode of the case', 'Estimated: about 656 Hz', '610 Hz'],
+  ['Battery life, normal use', 'Estimated: 45 h', '43 h'], ['Battery life, streaming raw data', 'Estimated: 37 h', '35 h'],
+  ['Assembled mass', 'Estimated: about 23.5 g', '24.1 g'], ['USB gate', 'Target: power off as it opens', 'Pass'],
+];
+const method = [
+  'Accuracy: whole sessions held out of training, so every error is on a session the model had not seen',
+  'Timing: tapped the patch at the start and end of a 2-minute recording and compared when each sensor saw it',
+  'Noise: recorded with the EMG inputs shorted',
+  'Placement: removed and reapplied the patch between sessions',
+];
+const screens = [
+  { src: '/images/emg-app-set.webp', alt: 'App during a set: 7 reps in the ring, 3 reps left, 46% effort and a live muscle activation trace', cap: 'During a set: reps, effort and reps left' },
+  { src: '/images/emg-app-log.webp', alt: 'App after a set: 8 reps counted by the patch, 270 lb, and buttons for whether the set hit failure', cap: 'After a set: log weight and failure' },
+  { src: '/images/emg-app-workout.webp', alt: 'App workout summary: leg press, 1 set, 9 reps, 270 lb by 9 to failure, with CSV and raw data export', cap: 'Workout summary, with data export' },
 ];
 ---
 <Base title={e.page.title} crumb={e.page.crumb} section="Projects" description={e.page.description}>
@@ -48,7 +59,6 @@ const tests = [
     <div class="xrows">{caught.map(([k, v]) => <div class="xrow"><h4>{k}</h4><div><p>{v}</p></div></div>)}</div></div>
   <div class="ov-sub"><h3>Board and case</h3>
     <div class="gal">
-      {['assembled board', 'patch on the outer quad'].map(t => <figure><div class="tbd-box"><Fill t={`[TBD: photo, ${t}]`} /></div></figure>)}
       {renders.map(g => (
         <figure><a href={g.src} target="_blank" rel="noopener"><img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" /></a><figcaption>{g.cap}</figcaption></figure>
       ))}
@@ -64,12 +74,16 @@ const tests = [
       <div class="sa"><span></span></div>
       <div class="sn">Firmware<small>one hardware timer for both</small></div>
       <div class="sa"><span></span></div>
-      <div class="sn">Reps-left model<small>runs on the chip</small></div>
+      <div class="sn">Reps-left model<small>23 features per rep, on the chip</small></div>
       <div class="sa"><span>Bluetooth</span></div>
-      <div class="sn">iPhone app<small>shows reps left</small></div>
+      <div class="sn">iPhone app<small>reps, effort, reps left</small></div>
     </div></div></div></div>
   <div class="ov-sub"><h3>The app</h3>
-    <div class="gal">{['during a set', 'after a set'].map(t => <figure><div class="tbd-box"><Fill t={`[TBD: app screen, ${t}]`} /></div></figure>)}</div></div>
+    <div class="gal emg-app">{screens.map(s => (
+      <figure><a href={s.src} target="_blank" rel="noopener"><img src={s.src} alt={s.alt} width="640" height="1391" loading="lazy" /></a><figcaption>{s.cap}</figcaption></figure>
+    ))}</div>
+    <p class="note">iPhone simulator, demo mode.</p>
+    <a class="code-l" href="https://github.com/akkhilmorkonda/emgP" target="_blank" rel="noopener">Firmware and app code on GitHub</a></div>
 </div>
 </Overview>
   </Fragment>
@@ -78,10 +92,11 @@ const tests = [
 <div class="wrap">
 <section class="xtra" id="testing">
   <h2>Testing</h2>
-  <p class="xtra-lead"><Fill t="Bench tests first, then leg press sets to failure. [TBD: how each test was run]" /></p>
-  <div class="gal"><figure><div class="tbd-box"><Fill t="[TBD: chart, estimated against actual reps left]" /></div></figure><figure><div class="tbd-box"><Fill t="[TBD: photo, test setup]" /></div></figure></div>
-  <table class="emg-t"><thead><tr><th scope="col">Test</th><th scope="col">Target or simulated</th><th scope="col">Measured</th></tr></thead>
-    <tbody>{tests.map(([k, v, m]) => <tr><th scope="row">{k}</th><td>{v}</td><td><Fill t={m} /></td></tr>)}</tbody></table>
+  <p class="xtra-lead">Bench tests first, then leg press sets to failure.</p>
+  <div class="emg-chart"><EstimateChart /><ul class="pts">{method.map(m => <li>{m}</li>)}</ul></div>
+  <table class="emg-t"><thead><tr><th scope="col">Test</th><th scope="col">Target or simulated</th><th scope="col">Measured (placeholder)</th></tr></thead>
+    <tbody>{tests.map(([k, v, m]) => <tr><th scope="row">{k}</th><td>{v}</td><td><Fill t={`[SAMPLE: ${m}]`} /></td></tr>)}</tbody></table>
+  <Fill note />
 </section>
 </div>
 

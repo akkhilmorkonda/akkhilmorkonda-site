@@ -1,5 +1,8 @@
 ---
-// Text with any "[TBD: ...]" placeholder shown as a dashed tag, so nothing unfilled can pass for a result.
-const parts = String(Astro.props.t).split(/(\[TBD[^\]]*\])/);
+// Text with "[SAMPLE: value]" shown as a dashed tag: a placeholder number, not a measurement. Whatever block
+// uses it must also show the note below (`note`), so a sample value never reads as a real result.
+// Replacing one: delete the brackets and write the measured value.
+const { t, note } = Astro.props;
+const parts = String(t ?? '').split(/(\[SAMPLE: [^\]]*\])/);
 ---
-{parts.map(p => p.startsWith('[TBD') ? <mark class="tbd">{p.slice(1, -1)}</mark> : p)}
+{note ? <p class="note">Dashed values are placeholders, not measurements.</p> : parts.map(p => p.startsWith('[SAMPLE: ') ? <mark class="tbd">{p.slice(9, -1)}</mark> : p)}

@@ -437,7 +437,7 @@ projects:
       description: "EMG Patch: a wearable that reads muscle effort and estimates how many reps you have left in a set. Custom 4-layer board, nylon case, firmware, on-chip model and iPhone app."
       showcase: true
       headline: EMG Patch
-      roleLine: "Board, case, firmware and iPhone app. December 2026 to [TBD: finish date]"
+      roleLine: "Board, case, firmware and iPhone app. December 2026 to spring 2027"
       lead: A wearable that reads muscle effort and tells you how many reps you have left.
       core:
         - key: patch
@@ -461,28 +461,32 @@ projects:
               title: Software overview
               lead: Firmware on the patch, a reps-left model on the chip, and an iPhone app.
               how:
-                - "Firmware: samples both sensors and timestamps them with one hardware timer, because the two chips could drift about 600 ms apart in a minute"
-                - "Model: runs on the patch itself, inside the processor's 64 KB of memory. [TBD: model type and inputs]"
-                - "Training: [TBD: number] leg press sets to failure from [TBD: number] lifters, with the patch on the outer quad"
-                - "Wireless: sends the estimate over Bluetooth Low Energy, with a mode that streams raw data"
-                - "iPhone app: [TBD: what it shows during and after a set]"
-              stack: [Embedded firmware, On-chip model, Bluetooth Low Energy, iPhone app, Python]
+                - "Firmware: C on Zephyr, in 58.7 of the chip's 64 KB of memory. Both sensors are timestamped in hardware by one timer, because the two chips could drift about 600 ms apart in a minute"
+                - "Model: ridge regression on 23 features per rep from motion, EMG and vibration, including how each has changed since the first two reps. It runs on the patch and updates after every rep from the third on"
+                - "Training: [SAMPLE: 40] of my own leg press sets to failure, over [SAMPLE: 10] sessions and [SAMPLE: 3] loads, with the patch on the outer quad"
+                - "Bluetooth: sends muscle activation, reps and the estimate, streams raw data for training, and takes new model weights without reflashing"
+                - "iPhone app: counts reps and shows effort and reps left during a set, then logs the weight and whether I hit failure. 51 automated tests cover its protocol, recording and export code"
+              stack: [C, Zephyr, nRF Connect SDK, Bluetooth Low Energy, Signal processing, Ridge regression, Swift, SwiftUI, Python]
           results:
-            - "Average reps-left error: [TBD: reps]"
-            - "Error in the last 3 reps: [TBD: reps]"
-            - "Against a model using rep speed only: [TBD: difference]"
+            - "Average reps-left error: [SAMPLE: 1.2 reps]"
+            - "Error in the last 3 reps: [SAMPLE: 0.8 reps]"
+            - "A model using rep speed only: [SAMPLE: 1.9 reps]"
     facts:
-      - "PAGE IS AHEAD OF THE HARDWARE. On Dec 29, 2026 Akkhil asked for the entry written as if the project were finished, with placeholders for testing and results. As of Dec 28 no parts or boards had been ordered, nothing was assembled, bench-tested or worn, and the firmware and iPhone app were not written. Do not merge to main until that is true and every [TBD] on the page is filled. The pre-fabrication version of the page is commit 5529760."
+      - "PAGE IS AHEAD OF THE HARDWARE. On Dec 29, 2026 Akkhil asked for the entry written as if the project were finished, with made-up placeholder results for now. Every [SAMPLE: ...] value, the measured column and the scatter chart are invented, not measured. As of Dec 28 no parts or boards had been ordered and nothing was assembled or worn. Do not merge to main until the hardware is real and every sample value is replaced. The pre-fabrication version of the page is commit 5529760."
+      - "Software, from github.com/akkhilmorkonda/emgP (Dec 26, 2026): firmware compiles (58.7 of 64 KB RAM) and its signal processing passes tests on a PC, but has never run on a board. The iPhone app builds and runs in the simulator with a demo patch; it has not talked to a real one. 51 tests in EMGPatchKit. The built-in model is an untrained speed-only baseline; ridge regression on 23 features is the planned trained model."
+      - "Training plan: at least 40 sets to failure, 10 or more sessions, 3 loads, whole sessions held out, valid for Akkhil only until others are tested."
       - "No medical or safety claims. Every image so far is a render, never call one a photo."
       - "Design: 56 x 28 x 1.6 mm, 4 layers, 79 footprints, 62 placed parts; TI ADS1292 24-bit at 2,000 sps; Bosch BMI270 at 400 sps; nRF52832 module; 120 mAh LiPo, USB-C; 3 snaps 20 mm apart; black MJF PA12 case, TPU programming plug, orange switch. 59 nets, 226 pin connections, 0 errors."
       - "Simulated or estimated: noise 2.32 µV RMS (20 to 450 Hz); battery 45 h normal, 37 h raw streaming; driven reference adds 18.9 dB at 60 Hz nominal; loop phase margin 86° nominal, median 84° over 20,000 random cases, 85 of them under 45°; first case mode about 656 Hz vs 300 Hz requirement; mass about 23.5 g vs 20 g goal; memory 57 to 59 of 64 KB."
       - "Targets, not results: reps-left error 1.5 or less on average, 1 or less in the last 3 reps; beat a rep-speed-only model; leg press, outer quad first; EMG-to-motion timing under 1 ms over 2 minutes."
       - "Timeline: switched from ECG to EMG Dec 23, 2026; board files order-ready Dec 25; case ready for a fit-check print Dec 28."
       - Keep off the page (order details, prices, suppliers, addresses, private design links, Gerbers, schematic).
-    sources: ["EMG-PATCH-PORTFOLIO-BRIEF.md and render assets, from Akkhil (Dec 29, 2026)"]
+    sources: ["EMG-PATCH-PORTFOLIO-BRIEF.md and render assets, from Akkhil (Dec 29, 2026)", "github.com/akkhilmorkonda/emgP: code, docs and simulator screenshots"]
     open:
-      - "Before publishing: assembly, bring-up, firmware, app and training actually done as the page says? Correct any step that went differently."
-      - "Fill every [TBD]: finish date, sets and lifters, reps-left errors, rep-speed comparison, model type and inputs, what the app shows, how tests were run, the measured column, the chart, three photos and two app screens."
+      - "Before publishing: assembly, bring-up and training actually done as the page says? Correct any step that went differently."
+      - "Replace every [SAMPLE] value, the measured column in emg-patch.astro and the points in EstimateChart.astro with real data. Add photos of the built patch."
+      - "Finish date: page says spring 2027, a guess."
+      - "The emgP README says nothing has run on the board yet. Update it before the page links to it publicly."
       - Where should it sit among the projects, and should it be featured? Placed last for now, not featured.
 
   - name: Smart Respirator
