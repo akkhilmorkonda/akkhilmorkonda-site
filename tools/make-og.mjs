@@ -17,7 +17,7 @@ const d = yaml.load(fs.readFileSync(path.join(root, 'src/data/portfolio.yaml'), 
 // page slug -> image; `tile` sets the panel colour, `fill` crops a photo to fill it
 const IMG = {
   whoop: { src: 'whoop-5' }, avanos: { src: 'game-ready' }, 'gt-medical-robotics': { src: 'gt-hand' },
-  'lvad-bp-monitor': { src: 'mapquest-hardware', tile: '#eef3fc' }, mediscan: { src: 'mediscan-housing', fill: true }, 'pwb-insole': { src: 'pwb-unit', fill: true },
+  'lvad-bp-monitor': { src: 'mapquest-hardware', tile: '#eef3fc' }, mediscan: { src: 'mediscan-housing', fill: true }, 'pwb-insole': { src: 'pwb-unit', fill: true }, 'emg-patch': { src: 'emg-patch-assembled' },
 };
 const cards = [
   { slug: 'home', title: d.hero.headline, sub: d.site.description },
