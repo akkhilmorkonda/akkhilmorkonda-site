@@ -10,7 +10,6 @@ const { o } = Astro.props;
     <h2>{o.title}</h2>
     <p class="xtra-lead">{o.lead}</p>
     <ul class="pts">{o.how.map(h => <li><Fill t={h} /></li>)}</ul>
-    {o.how.some(h => h.includes('[SAMPLE')) && <Fill note />}
     {o.stack && <ul class="stack" aria-label={`${o.title}, tech stack`}>{o.stack.map(t => <li>{t}</li>)}</ul>}
   </div>
   <slot />

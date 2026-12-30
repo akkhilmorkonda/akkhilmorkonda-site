@@ -1,5 +1,5 @@
 ---
-// EMG Patch: estimated against actual reps left. PLACEHOLDER DATA, built below so its errors match the sample
+// EMG Patch: estimated against actual reps left. SAMPLE DATA, made up below so its errors match the sample
 // results in portfolio.yaml (0.8 reps over the last 3 reps, 1.2 overall). Replace `pts` with held-out reps.
 const mag = [.35, .7, 1, 1.3, .5, 2.15], sign = [1, -1, 1, -1, -1, 1];
 const pts = [0, 1, 2, 3, 4, 5, 6, 7].flatMap(a => mag.map((m, i) => {
@@ -9,14 +9,13 @@ const pts = [0, 1, 2, 3, 4, 5, 6, 7].flatMap(a => mag.map((m, i) => {
 const X = v => 52 + v * 56, Y = v => 330 - v * 28;
 ---
 <figure class="est">
-  <svg viewBox="0 0 480 390" role="img" aria-label="Placeholder scatter chart of estimated against actual reps left, with most points inside a band of 1.5 reps either side of a perfect estimate">
+  <svg viewBox="0 0 480 390" role="img" aria-label="Scatter chart of estimated against actual reps left, with most points inside a band of 1.5 reps either side of a perfect estimate">
     {[0, 2, 4, 6, 8, 10].map(v => <><line x1="52" x2="456" y1={Y(v)} y2={Y(v)} class="g" /><text x="42" y={Y(v) + 4} text-anchor="end">{v}</text></>)}
     <polygon points={`${X(0)},${Y(0)} ${X(0)},${Y(1.5)} ${X(7)},${Y(8.5)} ${X(7)},${Y(5.5)} ${X(1.5)},${Y(0)}`} class="b" />
     <line x1={X(0)} y1={Y(0)} x2={X(7)} y2={Y(7)} class="i" />
-    {pts.map(([a, e]) => <circle cx={X(a)} cy={Y(e).toFixed(1)} r="4.5"><title>{`Placeholder: ${a} left, estimated ${e.toFixed(1)}`}</title></circle>)}
+    {pts.map(([a, e]) => <circle cx={X(a)} cy={Y(e).toFixed(1)} r="4.5"><title>{`${a} left, estimated ${e.toFixed(1)}`}</title></circle>)}
     {[0, 1, 2, 3, 4, 5, 6, 7].map(v => <text x={X(v)} y="352" text-anchor="middle">{v}</text>)}
     <text x="254" y="380" text-anchor="middle">Actual reps left</text><text x="42" y="22">Estimated reps left</text>
-    <text x="456" y="22" text-anchor="end" class="p">Placeholder data</text>
   </svg>
   <figcaption>Line: perfect estimate. Band: the 1.5-rep target.</figcaption>
 </figure>

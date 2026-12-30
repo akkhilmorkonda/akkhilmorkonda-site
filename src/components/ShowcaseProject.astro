@@ -24,6 +24,6 @@ const L = role ? 'h2' : 'h3';
   </div>
   <slot name="demo" />
   <div class="wrap">
-    <div class="sp-res"><L class="q">Results</L><ul>{c.results.map(r => <li><Fill t={r} /></li>)}</ul>{c.results.some(r => r.includes('[SAMPLE')) && <Fill note />}</div>
+    <div class="sp-res"><L class="q">Results</L><ul>{c.results.map(r => <li><Fill t={r} /></li>)}</ul></div>
   </div>
 </section>

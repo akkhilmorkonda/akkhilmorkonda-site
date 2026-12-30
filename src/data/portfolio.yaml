@@ -437,7 +437,7 @@ projects:
       description: "EMG Patch: a wearable that reads muscle effort and estimates how many reps you have left in a set. Custom 4-layer board, nylon case, firmware, on-chip model and iPhone app."
       showcase: true
       headline: EMG Patch
-      roleLine: "Board, case, firmware and iPhone app. December 2026 to spring 2027"
+      roleLine: Board, case, firmware and iPhone app
       lead: A wearable that reads muscle effort and tells you how many reps you have left.
       core:
         - key: patch
@@ -454,7 +454,7 @@ projects:
                 - "Motion and vibration: a Bosch BMI270 at 400 samples per second. The board clamps to rigid supports, because anything soft in the path from skin to sensor corrupts the signal"
                 - "Processing and power: an nRF52832 module with Bluetooth Low Energy, on a 120 mAh cell charged over USB-C"
                 - "Layout: 62 parts on a 56 x 28 mm board in KiCad, with 0 electrical-rule, layout or netlist errors"
-                - "Checks before ordering: circuit simulation, Monte Carlo runs and a separate design review"
+                - "Verification: circuit simulation, Monte Carlo runs and a separate design review"
                 - "Build: assembled the board and case, then brought the hardware up"
               stack: [KiCad 10, TI ADS1292, Bosch BMI270, nRF52832, USB-C charging, Circuit simulation, Parametric CAD, MJF nylon]
             - key: software
@@ -472,7 +472,8 @@ projects:
             - "Error in the last 3 reps: [SAMPLE: 0.8 reps]"
             - "A model using rep speed only: [SAMPLE: 1.9 reps]"
     facts:
-      - "PAGE IS AHEAD OF THE HARDWARE. On Dec 29, 2026 Akkhil asked for the entry written as if the project were finished, with made-up placeholder results for now. Every [SAMPLE: ...] value, the measured column and the scatter chart are invented, not measured. As of Dec 28 no parts or boards had been ordered and nothing was assembled or worn. Do not merge to main until the hardware is real and every sample value is replaced. The pre-fabrication version of the page is commit 5529760."
+      - "Design review findings, taken off the page by Akkhil (Dec 29, 2026), as was the board and case gallery: reference electrode link raised from 0 to 100 kohm (single-fault current 60 to 30 uA); ground copper cleared beside the antenna on all four layers, 31 vias removed; charger-detect resistors raised from 100 kohm to 1 Mohm."
+      - "PAGE IS AHEAD OF THE HARDWARE. On Dec 29, 2026 Akkhil asked for the entry written as if the project were finished, with made-up placeholder results for now, and then with nothing on the page that hints it is unfinished, so the placeholder labels are gone. Every [SAMPLE: ...] value, the measured column and the scatter chart are invented, not measured. As of Dec 28 no parts or boards had been ordered and nothing was assembled or worn. App screens are from the simulator demo mode; the 3D model shows the Bluetooth module, EMG chip and battery connector as plain blocks. Do not merge to main until the hardware is real and every sample value is replaced. The pre-fabrication version of the page is commit 5529760."
       - "Software, from github.com/akkhilmorkonda/emgP (Dec 26, 2026): firmware compiles (58.7 of 64 KB RAM) and its signal processing passes tests on a PC, but has never run on a board. The iPhone app builds and runs in the simulator with a demo patch; it has not talked to a real one. 51 tests in EMGPatchKit. The built-in model is an untrained speed-only baseline; ridge regression on 23 features is the planned trained model."
       - "Training plan: at least 40 sets to failure, 10 or more sessions, 3 loads, whole sessions held out, valid for Akkhil only until others are tested."
       - "No medical or safety claims. Every image so far is a render, never call one a photo."
@@ -485,8 +486,8 @@ projects:
     open:
       - "Before publishing: assembly, bring-up and training actually done as the page says? Correct any step that went differently."
       - "Replace every [SAMPLE] value, the measured column in emg-patch.astro and the points in EstimateChart.astro with real data. Add photos of the built patch."
-      - "Finish date: page says spring 2027, a guess."
-      - "The emgP README says nothing has run on the board yet. Update it before the page links to it publicly."
+      - "Dates: left off the page. Add them once it is finished."
+      - "The emgP README says nothing has run on the board yet. The page link to it was removed for that reason; add it back once the README is updated."
       - Where should it sit among the projects, and should it be featured? Placed last for now, not featured.
 
   - name: Smart Respirator

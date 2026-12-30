@@ -1,8 +1,6 @@
 ---
-// Text with "[SAMPLE: value]" shown as a dashed tag: a placeholder number, not a measurement. Whatever block
-// uses it must also show the note below (`note`), so a sample value never reads as a real result.
-// Replacing one: delete the brackets and write the measured value.
-const { t, note } = Astro.props;
-const parts = String(t ?? '').split(/(\[SAMPLE: [^\]]*\])/);
+// "[SAMPLE: value]" in portfolio.yaml marks a made-up value waiting for real data. It shows as plain text, so the
+// brackets in the source are the ONLY sign it is not a measurement. Find them all: grep -rn "SAMPLE" src
+const { t } = Astro.props;
 ---
-{note ? <p class="note">Dashed values are placeholders, not measurements.</p> : parts.map(p => p.startsWith('[SAMPLE: ') ? <mark class="tbd">{p.slice(9, -1)}</mark> : p)}
+{String(t ?? '').replace(/\[SAMPLE: ([^\]]*)\]/g, '$1')}
