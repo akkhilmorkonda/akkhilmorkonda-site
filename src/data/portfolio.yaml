@@ -437,7 +437,7 @@ projects:
       description: "EMG Patch: a wearable that reads muscle effort and estimates how many reps you have left in a set. Custom 4-layer board, nylon case, firmware, on-chip model and iPhone app."
       showcase: true
       headline: EMG Patch
-      roleLine: Board, case, firmware and iPhone app
+      roleLine: End-to-end full-stack personal project
       lead: A wearable that reads muscle effort and tells you how many reps you have left.
       core:
         - key: patch
