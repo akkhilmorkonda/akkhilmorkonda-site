@@ -7,18 +7,10 @@ import { entry, core } from '../../data/site.js';
 import '../../styles/case.css';
 const e = entry('projects', 'emg-patch'), c = core(e, 'patch'), [hw, sw] = c.overview;
 // [test, target or simulated value, measured]. The measured column is SAMPLE data, made up for now: replace every value.
+// The reps-left errors are in Results, so they are not repeated here. Other predictions: `facts` in portfolio.yaml.
 const tests = [
-  ['Reps-left error, average', 'Target: 1.5 reps or less', '1.2 reps'], ['Reps-left error, last 3 reps', 'Target: 1 rep or less', '0.8 reps'],
-  ['EMG-to-motion timing over 2 minutes', 'Target: under 1 ms', '0.6 ms'], ['EMG noise, 20 to 450 Hz', 'Simulated: 2.32 µV RMS', '2.6 µV RMS'],
-  ['Mains rejection added at 60 Hz', 'Simulated: 18.9 dB', '17.8 dB'], ['First structural mode of the case', 'Predicted: about 656 Hz', '610 Hz'],
-  ['Battery life, normal use', 'Predicted: 45 h', '43 h'], ['Battery life, streaming raw data', 'Predicted: 37 h', '35 h'],
-  ['Assembled mass', 'Predicted: about 23.5 g', '24.1 g'], ['USB gate', 'Target: power off as it opens', 'Pass'],
-];
-const method = [
-  'Accuracy: whole sessions held out of training, so every error is on a session the model had not seen',
-  'Timing: tapped the patch at the start and end of a 2-minute recording and compared when each sensor saw it',
-  'Noise: recorded with the EMG inputs shorted',
-  'Placement: removed and reapplied the patch between sessions',
+  ['EMG-to-motion timing', 'under 1 ms', '0.6 ms'], ['EMG noise', '2.32 µV RMS', '2.6 µV RMS'], ['Mains rejection', '18.9 dB', '17.8 dB'],
+  ['Battery life', '45 h', '43 h'], ['USB gate', 'power off when open', 'Pass'],
 ];
 const screens = [
   { src: '/images/emg-app-set.webp', alt: 'App during a set: 7 reps in the ring, 3 reps left, 46% effort and a live muscle activation trace', cap: 'During a set: reps, effort and reps left' },
@@ -68,10 +60,10 @@ const screens = [
 <div class="wrap">
 <section class="xtra" id="testing">
   <h2>Testing</h2>
-  <p class="xtra-lead">Bench tests first, then leg press sets to failure.</p>
-  <div class="emg-chart"><EstimateChart /><ul class="pts">{method.map(m => <li>{m}</li>)}</ul></div>
-  <table class="emg-t"><thead><tr><th scope="col">Test</th><th scope="col">Target or prediction</th><th scope="col">Measured</th></tr></thead>
-    <tbody>{tests.map(([k, v, m]) => <tr><th scope="row">{k}</th><td>{v}</td><td>{m}</td></tr>)}</tbody></table>
+  <p class="xtra-lead">Accuracy was scored on whole leg press sessions the model had never seen.</p>
+  <div class="emg-chart"><EstimateChart />
+    <table class="emg-t"><thead><tr><th scope="col">Bench test</th><th scope="col">Design</th><th scope="col">Measured</th></tr></thead>
+      <tbody>{tests.map(([k, v, m]) => <tr><th scope="row">{k}</th><td>{v}</td><td>{m}</td></tr>)}</tbody></table></div>
 </section>
 </div>
 
