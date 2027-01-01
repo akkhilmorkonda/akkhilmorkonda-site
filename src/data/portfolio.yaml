@@ -462,10 +462,9 @@ projects:
               lead: Firmware on the patch, a reps-left model on the chip, and an iPhone app.
               how:
                 - "Firmware: C on Zephyr, in 58.7 of the chip's 64 KB of memory. Both sensors are timestamped in hardware by one timer, because the two chips could drift about 600 ms apart in a minute"
-                - "Model: ridge regression on 23 features per rep from motion, EMG and vibration, including how each has changed since the first two reps. It runs on the patch and updates after every rep from the third on"
+                - "Model: ridge regression on motion, EMG and vibration. It runs on the patch and updates reps left after every rep"
                 - "Training: [SAMPLE: 40] of my own leg press sets to failure, over [SAMPLE: 10] sessions and [SAMPLE: 3] loads, with the patch on the outer quad"
                 - "Bluetooth: sends muscle activation, reps and the estimate, streams raw data for training, and takes new model weights without reflashing"
-                - "iPhone app: counts reps and shows effort and reps left during a set, then logs the weight and whether I hit failure. 51 automated tests cover its protocol, recording and export code"
               stack: [C, Zephyr, nRF Connect SDK, Bluetooth Low Energy, Signal processing, Ridge regression, Swift, SwiftUI, Python]
           results:
             - "Average reps-left error: [SAMPLE: 1.2 reps]"
@@ -486,6 +485,7 @@ projects:
     open:
       - "Before publishing: assembly, bring-up and training actually done as the page says? Correct any step that went differently."
       - "Replace every [SAMPLE] value, the measured column in emg-patch.astro and the points in EstimateChart.astro with real data. Add photos of the built patch."
+      - "Why ridge regression (small dataset, inputs that move together, light on the chip) is inferred from the emgP design notes. Is that your reasoning?"
       - "Dates: left off the page. Add them once it is finished."
       - "The emgP README says nothing has run on the board yet. The page link to it was removed for that reason; add it back once the README is updated."
       - Where should it sit among the projects, and should it be featured? Placed last for now, not featured.

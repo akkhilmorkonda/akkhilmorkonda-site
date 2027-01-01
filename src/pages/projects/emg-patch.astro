@@ -10,7 +10,14 @@ const e = entry('projects', 'emg-patch'), c = core(e, 'patch'), [hw, sw] = c.ove
 // The reps-left errors are in Results, so they are not repeated here. Other predictions: `facts` in portfolio.yaml.
 const tests = [
   ['EMG-to-motion timing', 'under 1 ms', '0.6 ms'], ['EMG noise', '2.32 µV RMS', '2.6 µV RMS'], ['Mains rejection', '18.9 dB', '17.8 dB'],
-  ['Battery life', '45 h', '43 h'], ['USB gate', 'power off when open', 'Pass'],
+  ['Battery life', '45 h', '43 h'],
+];
+// From the firmware: lib/sigproc/{rep_features,fail_model,sigproc}.c in github.com/akkhilmorkonda/emgP
+const model = [
+  ['11 readings per rep', 'Motion: lift, lower and pause time, peak and average speed, range of motion. EMG: amplitude, median frequency and the balance of low to high frequencies, which shifts lower as a muscle tires. Vibration: amplitude and average frequency.'],
+  ['Measured against fresh reps', 'Each reading is also scored as a change from the first two reps of the set, so patch placement and skin matter less from day to day. With the rep number, that makes 23 inputs.'],
+  ['Why ridge regression', 'Sets to failure are slow to collect, and many of the inputs rise and fall together. Ridge keeps the weights small so the model overfits less, and each estimate is one weighted sum, light enough for the chip.'],
+  ['When it holds back', 'No estimate before rep 3, or for a rep where an electrode lost contact. Readings far outside the training data mark the estimate as low confidence.'],
 ];
 const screens = [
   { src: '/images/emg-app-set.webp', alt: 'App during a set: 7 reps in the ring, 3 reps left, 46% effort and a live muscle activation trace', cap: 'During a set: reps, effort and reps left' },
@@ -48,6 +55,8 @@ const screens = [
       <div class="sa"><span>Bluetooth</span></div>
       <div class="sn">iPhone app<small>reps, effort, reps left</small></div>
     </div></div></div></div>
+  <div class="ov-sub"><h3>Inside the model</h3>
+    <div class="xrows">{model.map(([k, v]) => <div class="xrow"><h4>{k}</h4><p>{v}</p></div>)}</div></div>
   <div class="ov-sub"><h3>The app</h3>
     <div class="gal emg-app">{screens.map(s => (
       <figure><a href={s.src} target="_blank" rel="noopener"><img src={s.src} alt={s.alt} width="640" height="1391" loading="lazy" /></a><figcaption>{s.cap}</figcaption></figure>
