@@ -48,7 +48,7 @@ import { site, hero, logos, about, education, experience, projects, research } f
   </section>
 
   <section id="projects" class="s-proj">
-    <h2>Things I've built</h2>
+    <h2>Projects</h2>
     <div class={`bento${projects.length <= 4 ? ' two' : ''}`} style={`--n:${projects.length === 4 ? 2 : projects.length};--r:${projects.length === 4 ? 2 : 1}`}>
       {projects.map((p, i) => (
         <article class={`cell${p.feature ? ' feat' : ''}${p.wide ? ' wide' : ''}${p.slug ? ' has-page' : ''}`}>

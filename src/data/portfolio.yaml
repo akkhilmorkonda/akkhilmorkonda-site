@@ -322,7 +322,7 @@ projects:
     slug: mediscan
     status: live
     feature: true
-    tag: I2CE Lab VIP, team lead, 2025 to present
+    tag: I2CE Lab VIP, team lead
     text: "Portable point-of-care diagnostics for low-resource clinics. Led the electromechanical design: 65°C closed-loop heating, four-channel optical detection and a solar-charged power board."
     page:
       title: MediScan
@@ -393,7 +393,7 @@ projects:
   - name: Partial Weight Bearing Insole
     slug: pwb-insole
     status: live
-    tag: Jan to Jul 2025
+    tag: BME junior design
     text: Force sensors, embedded C++ and ESP32 telemetry for real-time plantar load monitoring in partial-weight-bearing rehab. ±3% accuracy.
     page:
       title: Partial Weight Bearing Insole
@@ -429,7 +429,7 @@ projects:
   - name: EMG Patch
     slug: emg-patch
     status: live
-    tag: Wearable EMG, board to iPhone app
+    tag: Personal project
     text: "A wearable that reads muscle effort and estimates how many reps you have left. Surface EMG, motion and muscle vibration on one 56 x 28 mm board, with the model running on the chip."
     page:
       title: EMG Patch
